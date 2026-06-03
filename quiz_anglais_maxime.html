@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz d'anglais — Révision complète du cours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E7;
+    --paper-2:#EFE8D9;
+    --card:#FBF7EF;
+    --ink:#1E2128;
+    --ink-soft:#4A4E59;
+    --ink-faint:#8A8576;
+    --line:#E1D8C5;
+    --line-strong:#D2C6AD;
+    --accent:#C25A3C;       /* terracotta */
+    --accent-deep:#A7472D;
+    --teal:#2E6E63;         /* forest teal */
+    --teal-deep:#235349;
+    --gold:#C99A3C;
+    --good:#3C7D4D;
+    --good-bg:#E7F0E5;
+    --good-line:#9FC3A0;
+    --bad:#BC4233;
+    --bad-bg:#F6E5E0;
+    --bad-line:#E0A99C;
+    --shadow:0 1px 2px rgba(30,33,40,.05), 0 8px 24px -12px rgba(30,33,40,.18);
+    --shadow-lg:0 2px 4px rgba(30,33,40,.06), 0 24px 50px -18px rgba(30,33,40,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(194,90,60,.07), transparent 60%),
+      radial-gradient(900px 500px at -5% 110%, rgba(46,110,99,.08), transparent 55%),
+      var(--paper);
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ===== HEADER ===== */
+  header.top{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .kicker{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;
+  }
+  h1.title{
+    font-family:"Fraunces",serif;font-weight:600;font-size:clamp(28px,5vw,42px);
+    line-height:1.02;letter-spacing:-.01em;color:var(--ink);
+  }
+  h1.title em{font-style:italic;color:var(--teal-deep)}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:48ch;margin-top:8px}
+  .stamp{
+    flex-shrink:0;text-align:right;font-size:12.5px;color:var(--ink-faint);
+    line-height:1.4;
+  }
+  .stamp b{color:var(--ink-soft);display:block;font-weight:700;font-size:13px}
+
+  /* ===== HOME ===== */
+  .home-intro{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin-bottom:26px;box-shadow:var(--shadow);
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .home-intro .big{
+    font-family:"Fraunces",serif;font-size:40px;line-height:1;color:var(--accent);
+    font-weight:600;flex-shrink:0;
+  }
+  .home-intro p{font-size:14.5px;color:var(--ink-soft)}
+  .home-intro p strong{color:var(--ink)}
+
+  .section-label{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+    font-weight:700;margin:30px 4px 14px;display:flex;align-items:center;gap:10px;
+  }
+  .section-label::after{content:"";height:1px;flex:1;background:var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 16px;box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display:flex;flex-direction:column;gap:8px;min-height:138px;
+    opacity:0;transform:translateY(10px);animation:rise .5s forwards;
+  }
+  @keyframes rise{to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+  .card:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+  .card .num{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+    color:var(--accent);letter-spacing:.04em;
+  }
+  .card h3{font-family:"Fraunces",serif;font-weight:600;font-size:19px;line-height:1.12;letter-spacing:-.01em}
+  .card .desc{font-size:13px;color:var(--ink-soft);flex:1}
+  .card .meta{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:4px;font-size:12px;color:var(--ink-faint);
+  }
+  .card .qcount{font-weight:600}
+  .pill{
+    font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line);
+  }
+  .pill.done{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
+  .card.exam{
+    background:linear-gradient(150deg, var(--teal-deep), var(--teal));
+    border-color:var(--teal-deep);color:#F4EFE2;grid-column:1/-1;min-height:auto;
+    flex-direction:row;align-items:center;gap:18px;
+  }
+  .card.exam h3{color:#fff;font-size:22px}
+  .card.exam .desc{color:rgba(244,239,226,.85)}
+  .card.exam .num{color:var(--gold)}
+  .card.exam .exam-ico{
+    font-family:"Fraunces",serif;font-size:46px;line-height:1;flex-shrink:0;
+    color:var(--gold);
+  }
+  .card.exam .exam-go{
+    margin-left:auto;flex-shrink:0;background:var(--gold);color:#2a2410;
+    font-weight:800;padding:11px 20px;border-radius:10px;font-size:14px;
+  }
+
+  /* ===== QUIZ ===== */
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .qbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px}
+  .btn-back{
+    background:none;border:none;cursor:pointer;color:var(--ink-soft);font-weight:600;
+    font-size:14px;font-family:inherit;display:inline-flex;align-items:center;gap:6px;
+    padding:6px 4px;border-radius:8px;transition:color .15s;
+  }
+  .btn-back:hover{color:var(--accent)}
+  .qmeta{font-size:13px;color:var(--ink-faint);font-weight:600;text-align:right}
+  .qmeta b{color:var(--teal-deep)}
+
+  .progress{height:7px;background:var(--paper-2);border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-bottom:6px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:999px;width:0;transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .score-line{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-faint);margin-bottom:22px;font-weight:600}
+  .score-line .ok{color:var(--good)}
+
+  .qcard{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px;box-shadow:var(--shadow-lg);
+  }
+  .domain-tag{
+    display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;color:var(--accent);margin-bottom:14px;
+  }
+  .q-fr{
+    font-family:"Fraunces",serif;font-style:italic;font-size:17px;color:var(--teal-deep);
+    background:var(--paper-2);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+    padding:11px 15px;margin-bottom:14px;line-height:1.4;
+  }
+  .q-text{font-size:19px;font-weight:600;line-height:1.35;margin-bottom:20px;letter-spacing:-.01em}
+  .q-text .blank{
+    display:inline-block;min-width:54px;border-bottom:2.5px dashed var(--accent);
+    text-align:center;color:var(--accent);font-weight:700;
+  }
+  .q-text code{
+    font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--paper-2);
+    padding:2px 6px;border-radius:5px;border:1px solid var(--line);
+  }
+
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    position:relative;display:flex;align-items:center;gap:13px;text-align:left;width:100%;
+    background:var(--paper);border:1.5px solid var(--line-strong);border-radius:12px;
+    padding:14px 16px;cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink);
+    transition:border-color .14s, background .14s, transform .08s;line-height:1.35;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent);background:#fff}
+  .opt:active:not(:disabled){transform:scale(.994)}
+  .opt:disabled{cursor:default}
+  .opt .key{
+    flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--paper-2);
+    border:1px solid var(--line-strong);display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--ink-soft);
+    transition:all .14s;
+  }
+  .opt .otxt{flex:1}
+  .opt .mark{flex-shrink:0;font-weight:800;font-size:18px;opacity:0;transition:opacity .2s}
+  .opt.correct{border-color:var(--good-line);background:var(--good-bg)}
+  .opt.correct .key{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.correct .mark{opacity:1;color:var(--good)}
+  .opt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+  .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+  .opt.wrong .mark{opacity:1;color:var(--bad)}
+  .opt.dim{opacity:.5}
+
+  .explain{
+    margin-top:18px;border-radius:12px;padding:0 16px;max-height:0;overflow:hidden;
+    border:1px solid transparent;
+    transition:max-height .45s ease, padding .3s ease, margin .3s ease, border-color .3s;
+  }
+  .explain.show{max-height:540px;padding:15px 16px;margin-top:18px}
+  .explain.ok{background:var(--good-bg);border-color:var(--good-line)}
+  .explain.no{background:var(--bad-bg);border-color:var(--bad-line)}
+  .explain .ehead{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:6px}
+  .explain.ok .ehead{color:var(--good)}
+  .explain.no .ehead{color:var(--bad)}
+  .explain .ebody{font-size:14.5px;color:var(--ink);line-height:1.5}
+  .explain .ebody b{color:var(--ink)}
+  .explain .ebody code,.explain .ebody .en{
+    font-family:"JetBrains Mono",monospace;font-size:.85em;background:rgba(255,255,255,.6);
+    padding:1px 6px;border-radius:5px;font-weight:600;
+  }
+  .explain .ebody .rule{
+    display:block;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.13);
+    font-size:13px;color:var(--ink-soft);
+  }
+  .explain .ebody .rule strong{color:var(--teal-deep)}
+
+  .qfoot{margin-top:20px;display:flex;justify-content:flex-end;align-items:center;gap:14px;min-height:46px}
+  .hint-key{font-size:12px;color:var(--ink-faint);margin-right:auto}
+  .hint-key kbd{
+    font-family:"JetBrains Mono",monospace;background:var(--paper-2);border:1px solid var(--line-strong);
+    border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:600;
+  }
+  .btn{
+    font-family:inherit;font-weight:700;font-size:15px;border-radius:11px;cursor:pointer;
+    padding:12px 24px;border:1.5px solid transparent;transition:transform .1s, box-shadow .2s, background .2s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px -8px var(--accent-deep)}
+  .btn-primary:hover{background:var(--accent-deep)}
+  .btn-primary:disabled{background:var(--line-strong);box-shadow:none;cursor:not-allowed;color:#fff}
+  .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--ink-soft)}
+  .btn-ghost:hover{border-color:var(--ink-soft);color:var(--ink)}
+
+  /* ===== RESULTS ===== */
+  .result-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:34px 28px;box-shadow:var(--shadow-lg);text-align:center;
+  }
+  .ring{position:relative;width:168px;height:168px;margin:6px auto 18px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .ring .pct b{font-family:"Fraunces",serif;font-size:44px;font-weight:600;line-height:1;color:var(--ink)}
+  .ring .pct span{font-size:12px;color:var(--ink-faint);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+  .result-card h2{font-family:"Fraunces",serif;font-size:27px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  .result-card .verdict{color:var(--ink-soft);font-size:15px;max-width:40ch;margin:0 auto 22px}
+  .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .review{margin-top:28px;text-align:left}
+  .review h4{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);
+    font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+  }
+  .review h4::after{content:"";height:1px;flex:1;background:var(--line)}
+  .rev-item{
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--bad);
+    border-radius:10px;padding:13px 15px;margin-bottom:10px;font-size:14px;
+  }
+  .rev-item .rq{font-weight:600;margin-bottom:5px;line-height:1.35}
+  .rev-item .ra{font-size:13.5px;color:var(--ink-soft)}
+  .rev-item .ra .good{color:var(--good);font-weight:700}
+  .rev-item .ra .yours{color:var(--bad);font-weight:600;text-decoration:line-through}
+  .rev-item .ra .en{font-family:"JetBrains Mono",monospace;font-size:.92em}
+  .all-good{
+    background:var(--good-bg);border:1px solid var(--good-line);border-radius:12px;
+    padding:16px;text-align:center;color:var(--good);font-weight:700;font-size:15px;
+  }
+
+  footer.foot{text-align:center;margin-top:40px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.foot b{color:var(--ink-soft)}
+  .reset-link{background:none;border:none;color:var(--ink-faint);text-decoration:underline;cursor:pointer;font-size:12px;font-family:inherit}
+  .reset-link:hover{color:var(--accent)}
+
+  /* ===== CARD FOOTER (Leçon + Quiz) ===== */
+  .card-foot{display:flex;gap:8px;margin-top:8px}
+  .card-btn{
+    flex:1;font-family:inherit;font-weight:700;font-size:13px;border-radius:9px;
+    padding:9px 8px;cursor:pointer;border:1.5px solid var(--line-strong);
+    transition:all .14s;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .card-btn.lesson{background:var(--paper-2);color:var(--teal-deep)}
+  .card-btn.lesson:hover{background:#fff;border-color:var(--teal);transform:translateY(-1px)}
+  .card-btn.quiz{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card-btn.quiz:hover{background:var(--accent-deep);transform:translateY(-1px)}
+
+  /* ===== IRREGULAR-VERBS HERO (home) ===== */
+  .iv-hero{
+    display:flex;align-items:center;gap:18px;cursor:pointer;text-align:left;width:100%;
+    background:linear-gradient(135deg,var(--teal-deep),var(--teal));
+    border:1px solid var(--teal-deep);border-radius:16px;padding:20px 22px;
+    color:#F4EFE2;box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;font-family:inherit;
+  }
+  .iv-hero:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .iv-hero:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+  .iv-hero .iv-ico{font-family:"Fraunces",serif;font-size:48px;line-height:1;color:var(--gold);flex-shrink:0}
+  .iv-hero h3{font-family:"Fraunces",serif;font-weight:600;font-size:22px;color:#fff;line-height:1.1;margin-bottom:3px}
+  .iv-hero p{font-size:13.5px;color:rgba(244,239,226,.85);max-width:50ch}
+  .iv-hero .iv-go{margin-left:auto;background:var(--gold);color:#2a2410;font-weight:800;padding:11px 18px;border-radius:10px;font-size:14px;flex-shrink:0}
+  @media(max-width:560px){.iv-hero{flex-wrap:wrap;gap:12px}.iv-hero .iv-go{margin-left:0;width:100%;text-align:center}}
+
+  /* ===== LESSON (fiche de révision) ===== */
+  .lesson-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;box-shadow:var(--shadow-lg)}
+  .les-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+  .lesson-card h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(24px,4.5vw,30px);letter-spacing:-.01em;margin-bottom:20px;line-height:1.08}
+  .les-block{margin-bottom:22px}
+  .les-block h3{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:var(--teal-deep);margin-bottom:8px;line-height:1.2}
+  .les-block p{font-size:15px;color:var(--ink-soft);margin-bottom:8px;line-height:1.55}
+  .les-block p b{color:var(--ink)}
+  .lesson-card .en,.lesson-card code{font-family:"JetBrains Mono",monospace;font-size:.85em;background:var(--paper-2);padding:2px 6px;border-radius:5px;font-weight:600;color:var(--ink)}
+  .les-rule{background:var(--paper-2);border:1px solid var(--line-strong);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-size:14.5px;color:var(--ink)}
+  .les-rule .formula{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--teal-deep);font-size:13.5px;display:block;margin-top:6px}
+  .les-ex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  @media(max-width:560px){.les-ex{grid-template-columns:1fr}}
+  .les-ex .ex{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .les-ex .ex .en{display:block;background:none;padding:0;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+  .les-ex .ex .fr{font-size:12.5px;color:var(--ink-faint);font-style:italic}
+  .les-warn{background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:10px;padding:12px 15px;font-size:14px;color:var(--ink);margin:12px 0;line-height:1.5}
+  .les-warn b{color:var(--bad)}
+  .les-warn .x{color:var(--bad);font-family:"JetBrains Mono",monospace;text-decoration:line-through;font-size:.92em}
+  .les-warn .v{color:var(--good);font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.92em}
+  .les-key{background:var(--good-bg);border:1px solid var(--good-line);border-radius:12px;padding:14px 16px;margin-top:6px}
+  .les-key .kt{font-weight:800;color:var(--good);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+  .les-key p{font-size:14.5px;color:var(--ink);line-height:1.5}
+  .les-key p b{color:var(--teal-deep)}
+  .lesson-foot{margin-top:10px;display:flex;justify-content:flex-end}
+
+  /* ===== IRREGULAR VERBS PAGE ===== */
+  .iv-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .iv-title{font-family:"Fraunces",serif;font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line-strong);border-radius:11px;padding:4px;gap:4px}
+  .seg button{font-family:inherit;font-weight:700;font-size:13.5px;border:none;background:none;color:var(--ink-soft);padding:8px 15px;border-radius:8px;cursor:pointer;transition:all .15s}
+  .seg button.on{background:var(--accent);color:#fff}
+  .iv-search{width:100%;font-family:inherit;font-size:15px;padding:12px 16px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--card);color:var(--ink);margin-bottom:14px}
+  .iv-search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,90,60,.15)}
+  .iv-note{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px}
+  .iv-note .star,.iv-table .star{color:var(--gold);font-weight:700}
+  .iv-group{margin-bottom:24px}
+  .iv-group .gh{font-family:"Fraunces",serif;font-size:17px;font-weight:600;color:var(--teal-deep);margin-bottom:2px}
+  .iv-group .gsub{font-size:13px;color:var(--ink-faint);margin-bottom:10px}
+  .iv-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+  .iv-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);font-size:14.5px;min-width:380px}
+  .iv-table th{background:var(--paper-2);text-align:left;padding:9px 13px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
+  .iv-table td{padding:8px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  .iv-table tr:last-child td{border-bottom:none}
+  .iv-table tbody tr:hover td{background:var(--paper)}
+  .iv-table .base{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap}
+  .iv-table .v2,.iv-table .v3{font-family:"JetBrains Mono",monospace;color:var(--teal-deep);font-weight:600;white-space:nowrap}
+  .iv-table .fr{color:var(--ink-soft);font-size:13.5px}
+  .iv-empty{text-align:center;color:var(--ink-faint);padding:30px;font-size:14px}
+
+  /* ===== FLASHCARD TRAINER ===== */
+  .fc-wrap{max-width:520px;margin:0 auto}
+  .fc-opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .fc-opt{font-family:inherit;font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink-soft);cursor:pointer;transition:all .14s}
+  .fc-opt.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .fc-progress{height:7px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:10px}
+  .fc-progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--good));width:0;transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .fc-status{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-bottom:14px}
+  .fc-status .known{color:var(--good)}
+  .flashcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:38px 26px;min-height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;transition:border-color .15s}
+  .flashcard:hover{border-color:var(--line-strong)}
+  .flashcard .fc-prompt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:14px}
+  .flashcard .fc-base{font-family:"Fraunces",serif;font-size:42px;font-weight:600;color:var(--ink);line-height:1}
+  .flashcard .fc-fr{font-size:15px;color:var(--ink-faint);font-style:italic;margin-top:8px}
+  .flashcard .fc-answer{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-strong);width:100%;display:none}
+  .flashcard.flipped .fc-answer{display:block;animation:fade .3s}
+  .fc-forms{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+  .fc-form{display:flex;flex-direction:column;align-items:center}
+  .fc-form .lbl{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:3px}
+  .fc-form .val{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:600;color:var(--teal-deep)}
+  .flashcard .fc-tap{margin-top:16px;font-size:12px;color:var(--ink-faint)}
+  .fc-actions{display:flex;gap:10px;margin-top:14px;justify-content:center}
+  .fc-btn{flex:1;max-width:220px;font-family:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:13px;cursor:pointer;border:1.5px solid transparent;transition:all .12s}
+  .fc-btn:active{transform:translateY(1px)}
+  .fc-btn.again{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+  .fc-btn.again:hover{background:#f1d6cd}
+  .fc-btn.got{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
+  .fc-btn.got:hover{background:#d6ebd4}
+  .fc-done{background:var(--good-bg);border:1px solid var(--good-line);border-radius:16px;padding:32px 24px;text-align:center}
+  .fc-done h3{font-family:"Fraunces",serif;font-size:25px;color:var(--good);margin-bottom:8px}
+  .fc-done p{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">English Revision · Cours complet</span>
+      <h1 class="title">Le grand quiz <em>d'anglais</em></h1>
+    </div>
+    <div class="stamp">
+      <b>Maxim's Draft</b>
+      Sept 2025 → Mai 2026<br>
+      Niveau A2 → B1
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="screen active">
+    <div class="home-intro">
+      <div class="big">“</div>
+      <p><strong>15 leçons + 15 quiz + une page « verbes irréguliers ».</strong> Pour chaque domaine, commence par la <strong>📖 Leçon</strong> (un rappel court de la règle, avec exemples et pièges) pour te remettre dans le bain, puis lance le <strong>✎ Quiz</strong> pour te tester. Termine par l'<strong>Examen blanc</strong> qui mélange tout.</p>
+    </div>
+
+    <div class="section-label">Apprendre & mémoriser</div>
+    <button class="iv-hero" onclick="openIrregular()" aria-label="Verbes irréguliers">
+      <span class="iv-ico">⇄</span>
+      <div>
+        <h3>Les verbes irréguliers</h3>
+        <p>Le gros morceau du cours. Un tableau classé par type pour comprendre la logique + un mode <b>cartes (flashcards)</b> pour les apprendre par cœur, verbe par verbe.</p>
+      </div>
+      <span class="iv-go">Réviser →</span>
+    </button>
+
+    <div class="section-label">Grammaire — les fondations</div>
+    <div class="grid" id="grid-core"></div>
+
+    <div class="section-label">Les temps en détail</div>
+    <div class="grid" id="grid-tenses"></div>
+
+    <div class="section-label">Aller plus loin</div>
+    <div class="grid" id="grid-advanced"></div>
+
+    <div class="section-label">Vocabulaire & révision finale</div>
+    <div class="grid" id="grid-vocab"></div>
+
+    <footer class="foot">
+      Ta progression est sauvegardée sur cet appareil quand c'est possible.
+      <br><button class="reset-link" onclick="resetProgress()">Réinitialiser ma progression</button>
+    </footer>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="screen">
+    <div class="qbar">
+      <button class="btn-back" onclick="goHome()">← Domaines</button>
+      <div class="qmeta">Question <b id="qNow">1</b> / <span id="qTotal">10</span></div>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="score-line">
+      <span id="domName">Domaine</span>
+      <span class="ok"><span id="scoreNow">0</span> bonne(s) réponse(s)</span>
+    </div>
+
+    <div class="qcard">
+      <span class="domain-tag" id="qTag">·</span>
+      <div id="qFr" class="q-fr" style="display:none"></div>
+      <div class="q-text" id="qText">…</div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain">
+        <div class="ehead" id="eHead"></div>
+        <div class="ebody" id="eBody"></div>
+      </div>
+      <div class="qfoot">
+        <span class="hint-key" id="hintKey"><kbd>1</kbd>–<kbd>4</kbd> pour répondre</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Valider une réponse</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="results" class="screen">
+    <div class="result-card">
+      <div class="ring">
+        <svg width="168" height="168" viewBox="0 0 168 168">
+          <circle cx="84" cy="84" r="74" fill="none" stroke="var(--line)" stroke-width="14"/>
+          <circle id="ringFill" cx="84" cy="84" r="74" fill="none" stroke="var(--accent)" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+        </svg>
+        <div class="pct"><b id="rPct">0%</b><span id="rFrac">0 / 0</span></div>
+      </div>
+      <h2 id="rTitle">Résultat</h2>
+      <p class="verdict" id="rVerdict"></p>
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="restartCurrent()">↻ Refaire ce domaine</button>
+        <button class="btn btn-ghost" onclick="goHome()">Choisir un autre domaine</button>
+      </div>
+      <div class="review" id="reviewWrap"></div>
+    </div>
+  </section>
+
+  <!-- ============ LESSON (fiche) ============ -->
+  <section id="lesson" class="screen">
+    <div class="qbar">
+      <button class="btn-back" onclick="goHome()">← Domaines</button>
+      <div class="qmeta">Fiche de révision</div>
+    </div>
+    <div class="lesson-card">
+      <div class="les-kicker" id="lesKicker">Leçon</div>
+      <h2 id="lesTitle">Leçon</h2>
+      <div id="lesBody"></div>
+      <div class="lesson-foot">
+        <button class="btn btn-primary" id="lesQuizBtn">Me tester sur ce domaine →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IRREGULAR VERBS ============ -->
+  <section id="irregular" class="screen">
+    <div class="qbar">
+      <button class="btn-back" onclick="goHome()">← Domaines</button>
+      <div class="qmeta">Verbes irréguliers</div>
+    </div>
+    <div class="iv-head">
+      <div class="iv-title">Les verbes irréguliers</div>
+      <div class="seg">
+        <button id="segTable" class="on" onclick="setIVTab('table')">📋 Tableau</button>
+        <button id="segTrain" onclick="setIVTab('train')">🎴 Cartes</button>
+      </div>
+    </div>
+
+    <div id="ivTableMode">
+      <input class="iv-search" id="ivSearch" placeholder="Rechercher (anglais ou français)…" oninput="ivFilter()">
+      <p class="iv-note">Classés par <b>type</b> pour t'aider à voir la logique. <span class="star">★</span> = verbe rencontré dans ton cours. Colonnes : <b>base</b> → <b>prétérit (V2)</b> → <b>participe passé (V3)</b>.</p>
+      <div id="ivGroups"></div>
+    </div>
+
+    <div id="ivTrainMode" style="display:none">
+      <div class="fc-wrap">
+        <div class="fc-opts">
+          <button class="fc-opt on" id="fcSetCourse" onclick="setFCSet('course')">★ Verbes du cours</button>
+          <button class="fc-opt" id="fcSetAll" onclick="setFCSet('all')">Tous les verbes</button>
+        </div>
+        <div id="fcLive">
+          <div class="fc-progress"><i id="fcBar"></i></div>
+          <div class="fc-status"><span id="fcRemain"></span><span class="known" id="fcKnown"></span></div>
+          <div class="flashcard" id="flashcard" onclick="flipFC()">
+            <div class="fc-prompt">Prétérit &amp; participe passé ?</div>
+            <div class="fc-base" id="fcBase">—</div>
+            <div class="fc-fr" id="fcFr"></div>
+            <div class="fc-answer" id="fcAnswer">
+              <div class="fc-forms">
+                <div class="fc-form"><span class="lbl">Prétérit · V2</span><span class="val" id="fcV2"></span></div>
+                <div class="fc-form"><span class="lbl">Participe passé · V3</span><span class="val" id="fcV3"></span></div>
+              </div>
+            </div>
+            <div class="fc-tap" id="fcTap">👆 Tape la carte pour révéler</div>
+          </div>
+          <div class="fc-actions" id="fcActions" style="display:none">
+            <button class="fc-btn again" onclick="event.stopPropagation();gradeFC(false)">↻ À revoir</button>
+            <button class="fc-btn got" onclick="event.stopPropagation();gradeFC(true)">✓ Je le savais</button>
+          </div>
+        </div>
+        <div id="fcDone" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =====================================================================
+   QUIZ DATA  —  tiré intégralement du cours "Maxim's Draft"
+   Chaque question : { fr?, q, opts[], a (index correct), why }
+   ===================================================================== */
+const DATA = {
+  method:{
+    title:"La méthode V = / T =",
+    tag:"Le réflexe de base",
+    desc:"Avant de traduire : quelle est l'ACTION, et QUAND ? Identifier le verbe puis le temps.",
+    group:"core",
+    questions:[
+      {q:"C'est LA question à se poser avant chaque traduction. Laquelle ?",
+       opts:["Quelle est l'ACTION (le verbe) et QUAND elle se passe (le temps) ?","Combien de mots dois-je écrire ?","Est-ce un mot masculin ou féminin ?","Faut-il un accent ?"],
+       a:0,
+       why:"Tout le cours repose là-dessus : <span class='en'>« WHAT happened (action) AND WHEN ? »</span>. On note d'abord <b>V =</b> le verbe (à l'infinitif), puis <b>T =</b> le temps, et seulement après on construit la phrase."},
+      {q:"Dans la méthode, que note-t-on après « V = » ?",
+       opts:["Le verbe à sa forme de base / infinitif","Le verbe déjà conjugué","Le sujet de la phrase","Le complément"],
+       a:0,
+       why:"<b>V =</b> sert à isoler l'action à l'état pur, sans conjugaison. Ex : « Il est sorti » → <span class='en'>V = go (out)</span>. Une fois l'action identifiée, on s'occupe du temps.<span class='rule'><strong>Astuce :</strong> trouve le verbe FRANÇAIS, ramène-le à l'infinitif anglais, puis conjugue.</span>"},
+      {fr:"Il est sorti avant moi.",
+       q:"En suivant la méthode : V = go (out), T = passé. Quelle traduction ?",
+       opts:["He went out before me","He is going out before me","He go out before me","He will go out before me"],
+       a:0,
+       why:"V = <span class='en'>go out</span>, T = passé → prétérit. <span class='en'>go</span> est irrégulier : <b>go → went</b>. Donc <span class='en'>He went out before me</span>."},
+      {fr:"Demain nous travaillerons ensemble.",
+       q:"V = work, T = ? → quelle phrase ?",
+       opts:["The next day we will work together","We worked together tomorrow","We are working together","We work together"],
+       a:0,
+       why:"« Demain » + « -erons » = <b>futur</b>. T = futur → auxiliaire <b>WILL</b> + base verbale. <span class='en'>We will work together</span>."},
+      {q:"Quel est le bon ordre des étapes de la méthode ?",
+       opts:["1) J'écris ma phrase spontanée  2) Je trouve V et T  3) Je corrige","1) Je traduis mot à mot  2) Je vérifie le dictionnaire","1) Je cherche le sujet  2) J'écris la fin","Il n'y a pas d'ordre"],
+       a:0,
+       why:"Le cours te fait d'abord écrire la phrase « telle qu'elle te vient » (étape spontanée), PUIS appliquer la technique V= / T= pour corriger. Écrire d'abord évite la paralysie ; corriger ensuite ancre la règle."}
+    ]
+  },
+
+  structure:{
+    title:"Structure & auxiliaires",
+    tag:"Affirmatif · Négatif · Interrogatif",
+    desc:"S+V+O, l'ordre des mots aux questions, et le bon auxiliaire selon le temps.",
+    group:"core",
+    questions:[
+      {q:"Phrase AFFIRMATIVE : quel est l'ordre des mots ?",
+       opts:["S + V + O (Sujet + Verbe + Objet)","A + S + V","S + A + N + V","V + S + O"],
+       a:0,
+       why:"L'affirmatif est simple : <b>Sujet + Verbe + Objet</b>. Ex : <span class='en'>He drives a buggy</span>."},
+      {q:"Phrase INTERROGATIVE : quel est l'ordre ?",
+       opts:["A + S + V (Auxiliaire + Sujet + Verbe)","S + V + A","S + A + V","V + A + S"],
+       a:0,
+       why:"À la question, l'<b>auxiliaire passe devant le sujet</b> : A + S + V. Ex : <span class='en'>Have they loved the party?</span> / <span class='en'>Did you love the party?</span>"},
+      {q:"Phrase NÉGATIVE : quel est l'ordre ?",
+       opts:["S + A + N + V (Sujet + Auxiliaire + Not + Verbe)","S + V + N","N + S + V","A + N + S + V"],
+       a:0,
+       why:"Au négatif : <b>Sujet + Auxiliaire + NOT + Verbe</b>. Ex : <span class='en'>I do not (don't) drive</span>. L'auxiliaire porte la négation, pas le verbe principal."},
+      {q:"Associe le bon auxiliaire au temps. Présent → ?",
+       opts:["Do / Does","Did","Will","Would"],
+       a:0,
+       why:"Présent → <b>DO</b> (ou Does à la 3ᵉ personne). Passé → Did · Futur → Will · Conditionnel → Would. C'est le tableau central du cours."},
+      {q:"Passé → quel auxiliaire ?",
+       opts:["Did","Do","Will","Have"],
+       a:0,
+       why:"Le passé (prétérit) utilise <b>DID</b> au négatif et à l'interrogatif. Ex : <span class='en'>Did you finish?</span> / <span class='en'>I didn't see it</span>."},
+      {q:"Conditionnel (je ferais, j'irais…) → quel auxiliaire ?",
+       opts:["Would","Will","Did","Should"],
+       a:0,
+       why:"Le conditionnel = <b>WOULD</b> + base verbale. Ex : <span class='en'>I would like to go to London</span>."},
+      {fr:"Je ne conduis pas (en général).",
+       q:"Quelle phrase ?",
+       opts:["I don't drive","I am not driving","I didn't drive","I not drive"],
+       a:0,
+       why:"Habitude / vérité générale au présent → présent simple négatif : <b>don't + base</b>. <span class='en'>I am not driving</span> voudrait dire « je ne suis pas en train de conduire (maintenant) »."},
+      {fr:"Quand vont-ils démarrer le projet ?",
+       q:"Quelle question est correcte ?",
+       opts:["When are they going to start the project?","When they start the project?","When they will start the project?","When do they started?"],
+       a:0,
+       why:"Question + futur proche. Il faut l'inversion auxiliaire/sujet : <span class='en'><b>are they</b> going to start…?</span> On n'oublie jamais l'auxiliaire dans une question anglaise."},
+      {fr:"Quand as-tu acheté cette maison ?",
+       q:"Choisis la forme correcte.",
+       opts:["When did you buy the house?","When did you bought the house?","When you bought the house?","When have you buy the house?"],
+       a:0,
+       why:"Piège classique ! Après <b>did</b>, le verbe revient à sa <b>base</b> : <span class='en'>did you <b>buy</b></span>, jamais « did you bought ». L'auxiliaire <i>did</i> porte déjà le passé."},
+      {q:"Question négative : « Tu n'as pas acheté un nouvel écran ? »",
+       opts:["Didn't you buy a new screen?","You didn't buy a new screen?","Don't you bought a new screen?","Didn't you bought a new screen?"],
+       a:0,
+       why:"Question négative = on colle <b>n't</b> à l'auxiliaire, qui reste devant le sujet : <span class='en'>Didn't you buy…?</span> (verbe à la base après did)."}
+    ]
+  },
+
+  presentSimpleCont:{
+    title:"Présent simple vs continu",
+    tag:"Habitude vs maintenant",
+    desc:"I work (habitude) vs I am working (en ce moment). Le piège -ing.",
+    group:"tenses",
+    questions:[
+      {q:"On utilise le présent CONTINU (be + -ing) pour…",
+       opts:["Une action en train de se passer maintenant","Une habitude quotidienne","Une vérité générale","Un fait historique"],
+       a:0,
+       why:"Présent continu = <b>en ce moment</b>. <span class='en'>She is sleeping</span> = elle est en train de dormir là, maintenant. Le présent simple, lui, sert aux habitudes."},
+      {fr:"Il dort dans la chambre du 1er étage (c'est sa chambre).",
+       q:"Quelle traduction ?",
+       opts:["He sleeps in the bedroom on the first floor","He is sleeping in the bedroom","He sleep in the bedroom","He has slept in the bedroom"],
+       a:0,
+       why:"« C'est sa chambre » = habitude / fait permanent → <b>présent simple</b> : <span class='en'>He sleeps</span>. (Si c'était « chut, il dort ! », là ce serait <span class='en'>He is sleeping</span>.)"},
+      {fr:"Chut… il dort !",
+       q:"Quelle traduction ?",
+       opts:["Shh… he is sleeping!","Shh… he sleeps!","Shh… he slept!","Shh… he sleep!"],
+       a:0,
+       why:"Action en cours, maintenant → <b>présent continu</b> : <span class='en'>he is sleeping</span>. C'est le contraste exact avec la phrase « il dort dans sa chambre » (habitude)."},
+      {fr:"Je conduis la voiture de ma mère (habituellement).",
+       q:"Quelle traduction ?",
+       opts:["I drive my mother's car","I am driving my mother's car","I am drive my mother's car","I driving my mother's car"],
+       a:0,
+       why:"Habitude → présent simple : <span class='en'>I drive my mother's car</span>. <span class='en'>I am driving a Ferrari</span> = je suis en train de conduire (présent de l'instant)."},
+      {fr:"Mon père est en train de ne pas… non : Mon père ne parle pas au téléphone maintenant.",
+       q:"Quelle traduction ?",
+       opts:["My dad is not speaking on the phone now","My dad doesn't speak on the phone","My dad not speaking now","My dad don't speak now"],
+       a:0,
+       why:"« maintenant » → action en cours → continu négatif : <span class='en'>is not speaking</span>. (« My dad doesn't speak on the phone » = il ne parle jamais au téléphone, habitude.)"},
+      {fr:"Elle travaille dans un supermarché.",
+       q:"Forme la plus naturelle (situation permanente) :",
+       opts:["She works in a supermarket","She is working in a supermarket","She work in a supermarket","She worked in a supermarket"],
+       a:0,
+       why:"Emploi stable / habituel → présent simple : <span class='en'>She works</span>. Note le <b>-s</b> à la 3ᵉ personne du singulier."},
+      {fr:"Il ne pleut pas.",
+       q:"« en ce moment » sous-entendu — quelle forme ?",
+       opts:["It is not raining","It doesn't rain","It not raining","It isn't rain"],
+       a:0,
+       why:"Météo de l'instant → présent continu : <span class='en'>It is not raining</span>. Le cours insiste : « It not raining » est faux, il faut le verbe BE → <span class='en'>It is not raining</span>."}
+    ]
+  },
+
+  preterit:{
+    title:"Le prétérit & verbes irréguliers",
+    tag:"Le passé classique",
+    desc:"Action finie dans le passé. -ed pour les réguliers, 2ᵉ colonne pour les irréguliers.",
+    group:"tenses",
+    questions:[
+      {q:"On emploie le prétérit (past simple) quand…",
+       opts:["L'action est dans le passé ET terminée maintenant","L'action continue encore aujourd'hui","On parle d'une habitude présente","On fait une prédiction"],
+       a:0,
+       why:"Prétérit = action <b>passée et finie</b>. Mots-repères : <b>ago, when, yesterday, last week</b>… (indicateurs de temps révolu). Ex : <span class='en'>I saw a movie yesterday</span>."},
+      {q:"Verbe RÉGULIER au prétérit : on ajoute…",
+       opts:["-ed","-ing","-s","rien, il ne change pas"],
+       a:0,
+       why:"Réguliers : base + <b>-ed</b>. Ex : <span class='en'>walk → walked</span>, <span class='en'>wait → waited</span>."},
+      {q:"Le « -ed » se prononce « id » après quelles lettres ?",
+       opts:["Après un « t » ou un « d »","Après une voyelle","Après un « s »","Toujours"],
+       a:0,
+       why:"Quand le verbe finit par <b>t</b> ou <b>d</b>, le -ed se prononce « id » : <span class='en'>recommend → recommended</span> (« id »), <span class='en'>wait → waited</span> (« id »). Sinon, souvent « t » : <span class='en'>walked</span> = « walk-te »."},
+      {q:"go → ? (prétérit)",
+       opts:["went","goed","gone","going"],
+       a:0,
+       why:"Irrégulier : <b>go → went → gone</b>. Ici (prétérit) c'est <b>went</b>. « gone » est le participe passé (pour le present perfect)."},
+      {q:"buy → ? (prétérit)",
+       opts:["bought","buyed","buy","buying"],
+       a:0,
+       why:"<b>buy → bought → bought</b> (prononcé « BEAUT »). Ex : <span class='en'>They bought 30 computers</span>."},
+      {q:"eat → ? (prétérit)",
+       opts:["ate","eated","eaten","eat"],
+       a:0,
+       why:"<b>eat → ate → eaten</b>. Ex : <span class='en'>The dog ate the whole chicken</span>. « eaten » = participe passé."},
+      {q:"lose → ? (prétérit)",
+       opts:["lost","losed","lose","loosed"],
+       a:0,
+       why:"<b>lose → lost → lost</b> (« LOUZ → lost »). Ex : <span class='en'>I lost my match against my opponent</span>."},
+      {q:"catch → ? (prétérit)",
+       opts:["caught","catched","catch","caugh"],
+       a:0,
+       why:"<b>catch → caught → caught</b>. Ex : <span class='en'>I didn't catch the last tramway</span> (… mais après <i>didn't</i>, on remet la base : <b>catch</b> !)."},
+      {q:"forget → ? (prétérit)",
+       opts:["forgot","forgetted","forget","forgotten"],
+       a:0,
+       why:"<b>forget → forgot → forgotten</b>. Ex : <span class='en'>She forgot the code to enter</span>."},
+      {fr:"Je n'ai pas vu le film au cinéma.",
+       q:"Attention au piège du négatif ! Quelle forme ?",
+       opts:["I didn't see the movie at the cinema","I didn't saw the movie","I don't saw the movie","I not see the movie"],
+       a:0,
+       why:"Règle d'or : au négatif passé, <b>didn't + base verbale</b>. Le « -ed/irrégulier » disparaît parce que <i>didn't</i> porte déjà le passé. Donc <span class='en'>didn't <b>see</b></span>, pas « didn't saw »."},
+      {fr:"Elle a changé le code.",
+       q:"V = change, T = passé. Quelle forme ?",
+       opts:["She changed the code","She change the code","She has change the code","She is changing the code"],
+       a:0,
+       why:"Verbe régulier au prétérit affirmatif : <span class='en'>change → changed</span>. Affirmatif = S + V(passé) + O, sans auxiliaire."},
+      {fr:"Sont-elles venues chez moi (hier soir) ?",
+       q:"Quelle question ?",
+       opts:["Did they come to my home?","Did they came to my home?","They came to my home?","Have they come to my home?"],
+       a:0,
+       why:"Question au passé → <b>Did + sujet + base</b> : <span class='en'>Did they <b>come</b>…?</span> (come → came, mais après <i>did</i> on garde la base)."}
+    ]
+  },
+
+  presentPerfect:{
+    title:"Le present perfect",
+    tag:"have + participe passé",
+    desc:"Passé mais toujours d'actualité. Avec ever, yet, never, already, just, still.",
+    group:"tenses",
+    questions:[
+      {q:"Comment se construit le present perfect ?",
+       opts:["have / has + verbe au participe passé","have / has + base verbale","be + verbe-ing","did + base verbale"],
+       a:0,
+       why:"<b>Sujet + have/has + participe passé</b>. Réguliers : verbe + ed. Irréguliers : <b>3ᵉ colonne</b> (be→been, break→broken, see→seen…). Ex : <span class='en'>I have lost my keys</span>."},
+      {q:"On choisit le present perfect plutôt que le prétérit quand…",
+       opts:["L'action est passée MAIS encore liée au présent (pas de date précise)","L'action est clairement finie avec une date (hier, en 2010…)","On parle du futur","On décrit une habitude"],
+       a:0,
+       why:"Le cours le résume : « si c'est du passé et que c'est <b>toujours d'actualité</b>, c'est du present perfect ». Mots-clés : <b>ever, yet, never, already, just, still</b>."},
+      {q:"Avec « yet » (pas encore), quel temps au passé ?",
+       opts:["Le present perfect","Le prétérit","Le présent simple","Le futur"],
+       a:0,
+       why:"Avec <b>yet</b>, l'action reste d'actualité → toujours present perfect. Ex : <span class='en'>They have not scored yet</span> (« ils n'ont pas encore marqué »)."},
+      {fr:"Ils n'ont pas encore marqué.",
+       q:"Quelle phrase ?",
+       opts:["They have not scored yet","They didn't score yet","They don't score yet","They have not score yet"],
+       a:0,
+       why:"« pas encore » → present perfect négatif : <span class='en'>have not + scored</span> (participe passé). « yet » se place en fin de phrase."},
+      {fr:"Je viens de finir / Je l'ai juste fini.",
+       q:"Quelle phrase ?",
+       opts:["I have just finished it","I just finish it","I am just finishing it","I did just finish it"],
+       a:0,
+       why:"« venir de… » se traduit par <b>have just + participe passé</b> : <span class='en'>I have just finished it</span>. C'est tout récent et lié au présent."},
+      {fr:"As-tu déjà mangé du kangourou ?",
+       q:"Quelle question ?",
+       opts:["Have you ever eaten kangaroo?","Did you ever ate kangaroo?","Have you ever ate kangaroo?","Do you ever eat kangaroo?"],
+       a:0,
+       why:"Expérience de vie avec <b>ever</b> → present perfect : <span class='en'>Have you ever <b>eaten</b>…?</span> (eat → ate → <b>eaten</b>, le participe passé)."},
+      {fr:"Je n'ai jamais vu un de ses films.",
+       q:"Quelle phrase ?",
+       opts:["I have never seen one of his movies","I never saw one of his movies","I have never see one of his movies","I didn't never see his movies"],
+       a:0,
+       why:"<b>never</b> → present perfect : <span class='en'>have never <b>seen</b></span> (see → saw → seen)."},
+      {fr:"Quelqu'un a-t-il déjà utilisé ce logiciel ?",
+       q:"Quelle question ?",
+       opts:["Has anybody ever used this software?","Did anybody already used this software?","Has anybody ever use this software?","Does anybody used this software?"],
+       a:0,
+       why:"3ᵉ personne (anybody) → <b>has</b>, et avec « déjà / ever » → present perfect : <span class='en'>Has anybody ever <b>used</b>…?</span>"},
+      {fr:"Il n'a toujours pas répondu à mon email.",
+       q:"Quelle phrase ?",
+       opts:["He still hasn't replied to my email","He still didn't reply to my email","He doesn't reply to my email still","He still hasn't reply to my email"],
+       a:0,
+       why:"« toujours pas » → <b>still + present perfect négatif</b> : <span class='en'>still <b>hasn't replied</b></span>. « still » se place avant l'auxiliaire."},
+      {q:"Participe passé de « be » (à connaître absolument) :",
+       opts:["been","was","being","be"],
+       a:0,
+       why:"<b>be → was/were → been</b>. Le participe passé est <b>been</b>. Ex : <span class='en'>Have you ever been to Tokyo?</span>"}
+    ]
+  },
+
+  ppContinuous:{
+    title:"Present perfect continu + SINCE / FOR",
+    tag:"DEPUIS quand / depuis combien de temps",
+    desc:"have been + -ing. SINCE = un point de départ, FOR = une durée.",
+    group:"tenses",
+    questions:[
+      {q:"Comment construit-on le present perfect continu ?",
+       opts:["have / has + been + verbe-ing","have / has + verbe-ing","be + verbe-ing","have / has + participe passé"],
+       a:0,
+       why:"<b>have/has + been + V-ing</b>. On l'emploie pour une action commencée dans le passé et <b>toujours en cours</b>. Ex : <span class='en'>I have been taking English lessons since September</span>."},
+      {q:"SINCE veut dire « depuis » quand on indique…",
+       opts:["Un point de départ précis (une date, un instant)","Une durée totale","Une habitude","Le futur"],
+       a:0,
+       why:"<b>SINCE</b> = depuis un <b>point de départ</b> : <span class='en'>since 2023</span>, <span class='en'>since yesterday</span>, <span class='en'>since 2pm</span>, <span class='en'>since last summer</span>."},
+      {q:"FOR veut dire « depuis » quand on indique…",
+       opts:["Une durée (combien de temps)","Une date précise","Un lieu","Une habitude"],
+       a:0,
+       why:"<b>FOR</b> = depuis une <b>durée</b> : <span class='en'>for 3 hours</span>, <span class='en'>for 6 months</span>, <span class='en'>for 2 days</span>."},
+      {fr:"Mes potes dorment depuis 6h du matin.",
+       q:"Quelle phrase ?",
+       opts:["My friends have been sleeping since 6am","My friends are sleeping since 6am","My friends sleep since 6am","My friends have slept for 6am"],
+       a:0,
+       why:"Action commencée à 6h et toujours en cours → present perfect continu, avec <b>since</b> (point de départ) : <span class='en'>have been sleeping since 6am</span>."},
+      {fr:"On conduit depuis 3 heures.",
+       q:"Quelle phrase ?",
+       opts:["We have been driving for 3 hours","We are driving since 3 hours","We drive for 3 hours","We have driven since 3 hours"],
+       a:0,
+       why:"« 3 heures » = durée → <b>for</b>. Et action en cours → present perfect continu : <span class='en'>have been driving for 3 hours</span> (ou <span class='en'>since 2pm</span> si tu donnes l'heure de départ)."},
+      {fr:"Elle travaille comme manager depuis cet été.",
+       q:"Quelle phrase ?",
+       opts:["She has been working as a manager since this summer","She works as a manager since this summer","She is working as a manager for this summer","She worked as a manager since this summer"],
+       a:0,
+       why:"« cet été » = point de départ → <b>since</b>, action toujours en cours → <span class='en'>has been working since this summer</span>."},
+      {fr:"Je le suis (sur les réseaux) depuis que je l'ai vu à la télé.",
+       q:"Quelle phrase ?",
+       opts:["I have been following him since I saw him on TV","I follow him since I saw him on TV","I am following him since I see him on TV","I have followed him since I see him on TV"],
+       a:0,
+       why:"« depuis que… » = since + un événement passé. L'événement, lui, est au prétérit : <span class='en'>since I <b>saw</b> him</span> (see → saw)."},
+      {fr:"Nous marchons depuis 2 jours.",
+       q:"Quelle phrase ?",
+       opts:["We have been walking for two days","We walk since two days","We are walking for two days","We have walked since two days"],
+       a:0,
+       why:"« 2 jours » = durée → <b>for</b> ; action continue → present perfect continu : <span class='en'>have been walking for two days</span>."}
+    ]
+  },
+
+  future:{
+    title:"Le futur : Will vs Be going to",
+    tag:"Décision sur le moment vs plan",
+    desc:"Will (décision/prédiction) vs be going to (intention/preuve visible).",
+    group:"tenses",
+    questions:[
+      {q:"On emploie WILL surtout pour…",
+       opts:["Une décision prise sur le moment, une prédiction","Un plan déjà décidé à l'avance","Une preuve visible (les nuages…)","Une habitude"],
+       a:0,
+       why:"<b>WILL</b> = décision spontanée / prédiction. Ex : <span class='en'>Ok, I will call her</span> (décidé à l'instant). Forme négative : <b>won't</b>."},
+      {q:"On emploie BE GOING TO surtout pour…",
+       opts:["Un plan/une intention, ou une prédiction basée sur une preuve","Une décision prise à l'instant","Une vérité générale","Le passé"],
+       a:0,
+       why:"<b>be going to</b> = intention déjà prévue OU preuve visible. Ex : <span class='en'>Tonight I am going to go to the gym</span> (prévu), <span class='en'>It's going to rain</span> (je vois les nuages)."},
+      {fr:"J'ai vu les infos ce matin, il va pleuvoir.",
+       q:"Quelle phrase (preuve → futur proche) ?",
+       opts:["It is going to rain","It will rain anyway","It rains","It would rain"],
+       a:0,
+       why:"Prédiction basée sur une <b>preuve</b> (les infos) → <b>be going to</b> : <span class='en'>It is going to rain</span>."},
+      {fr:"Ok, je vais l'appeler (je décide là, maintenant).",
+       q:"Quelle phrase ?",
+       opts:["Ok, I will call her","Ok, I am going to call her since yesterday","Ok, I call her","Ok, I would call her"],
+       a:0,
+       why:"Décision <b>sur le moment</b> → <b>will</b> : <span class='en'>I will call her</span>."},
+      {fr:"Je ne jouerai pas dimanche prochain, je dois dormir.",
+       q:"Quelle phrase ?",
+       opts:["I won't play next Sunday, I have to sleep","I don't play next Sunday","I am not playing next Sunday since I sleep","I wouldn't play next Sunday"],
+       a:0,
+       why:"Futur négatif avec will : <b>will not = won't</b>. <span class='en'>I won't play next Sunday</span>. « next Sunday » = dimanche prochain."},
+      {fr:"Ils ne vont pas accepter ces conditions.",
+       q:"Deux formes correctes existent. Laquelle figure ici ?",
+       opts:["They are not going to accept these conditions","They not going to accept","They will accepting not","They don't going to accept"],
+       a:0,
+       why:"Futur proche négatif : <span class='en'>are not going to + base</span>. (On pourrait aussi dire <span class='en'>They will not accept…</span>). « conditions » est pluriel → <b>these</b>, pas « this »."},
+      {fr:"Mon père va t'appeler.",
+       q:"Quelle phrase ?",
+       opts:["My dad is going to call you","My dad will calling you","My dad going to call you","My dad call you"],
+       a:0,
+       why:"Intention prévue → <span class='en'>is going to call</span>. N'oublie pas le verbe BE : <b>is</b> going to."},
+      {fr:"Demain je pourrai t'aider.",
+       q:"Futur de « pouvoir » → on n'emploie pas « will can ». Quelle forme ?",
+       opts:["Tomorrow I will be able to help you","Tomorrow I will can help you","Tomorrow I can help you","Tomorrow I am able help you"],
+       a:0,
+       why:"On ne met jamais deux modaux ensemble (« will can » est interdit). Le futur de <i>can</i> = <b>will be able to</b> : <span class='en'>I will be able to help you</span>."}
+    ]
+  },
+
+  conditional:{
+    title:"Le conditionnel (if…)",
+    tag:"1er et 2e conditionnel",
+    desc:"If + présent → will. If + prétérit → would. « If I were you ».",
+    group:"advanced",
+    questions:[
+      {q:"1er conditionnel (réel) : quelle structure ?",
+       opts:["If + présent simple … , will + base verbale","If + prétérit … , would + base","If + would … , will","If + futur … , futur"],
+       a:0,
+       why:"Condition <b>réaliste</b> : <span class='en'>If it rains, we will stay home</span>. La proposition en « if » est au présent, le résultat avec <b>will</b>."},
+      {q:"2e conditionnel (hypothétique) : quelle structure ?",
+       opts:["If + prétérit … , would + base verbale","If + présent … , will","If + would … , would","If + futur … , would"],
+       a:0,
+       why:"Hypothèse <b>irréelle / imaginaire</b> : <span class='en'>If I had more time, I would travel more</span>. « if » + prétérit, résultat avec <b>would</b>."},
+      {fr:"Si je gagnais à la loterie, j'achèterais une voiture de sport.",
+       q:"Quelle phrase ?",
+       opts:["If I won the lottery, I would buy a sportscar","If I win the lottery, I will buy a sportscar","If I would win, I would buy","If I won the lottery, I will buy"],
+       a:0,
+       why:"Situation imaginaire → 2e conditionnel : <span class='en'>If I <b>won</b> … I <b>would</b> buy</span>. (« If win the lottery, I will buy » serait du 1er conditionnel, donc une situation réaliste.)"},
+      {fr:"Si j'étais toi, j'arrêterais de m'inquiéter.",
+       q:"Le piège « were » ! Quelle phrase ?",
+       opts:["If I were you, I would stop worrying","If I was you, I will stop worrying","If I am you, I would stop worrying","If I were you, I will stop to worry"],
+       a:0,
+       why:"Au 2e conditionnel, le verbe BE devient <b>were</b> à toutes les personnes : <span class='en'>If I <b>were</b> you</span>. Et le résultat est en <b>would</b>."},
+      {fr:"Si elle parlait anglais, elle postulerait pour le boulot le plus intéressant.",
+       q:"Quelle phrase ?",
+       opts:["If she spoke English, she would apply for the most interesting job","If she speaks English, she will apply","If she would speak English, she apply","If she spoke English, she will apply"],
+       a:0,
+       why:"2e conditionnel : <span class='en'>If she <b>spoke</b> … she <b>would</b> apply</span>. « postuler » = <b>to apply</b> (et non « to candidate »)."},
+      {fr:"S'il pleut, nous resterons à la maison.",
+       q:"Quelle phrase (situation réaliste) ?",
+       opts:["If it rains, we will stay home","If it rained, we would stay home","If it would rain, we will stay","If it rains, we would stay home"],
+       a:0,
+       why:"C'est réaliste (il pourrait vraiment pleuvoir) → 1er conditionnel : <span class='en'>If it <b>rains</b>, we <b>will</b> stay home</span>."},
+      {fr:"Si j'étais à Paris, je verrais un concert.",
+       q:"Quelle phrase ?",
+       opts:["If I were in Paris, I would see a concert","If I would be in Paris, I see a concert","If I am in Paris, I will see a concert","If I were in Paris, I will see a concert"],
+       a:0,
+       why:"Hypothèse → <span class='en'>If I <b>were</b> in Paris, I <b>would</b> see a concert</span>. Jamais « would » juste après « if »."}
+    ]
+  },
+
+  modals:{
+    title:"Les modaux",
+    tag:"can · may · must · should · have to",
+    desc:"Capacité, possibilité, conseil et obligation : le bon modal pour chaque nuance.",
+    group:"advanced",
+    questions:[
+      {q:"« may » / « might » expriment surtout…",
+       opts:["La possibilité (il se peut que…)","L'obligation","L'interdiction","Une habitude"],
+       a:0,
+       why:"<b>may / might</b> = possibilité. Ex : <span class='en'>I may arrive 5 minutes late</span> (il se peut que…), <span class='en'>Some might say this is the safest bank</span>."},
+      {fr:"Il se peut qu'on aille à Londres.",
+       q:"Quelle phrase ?",
+       opts:["We may go to London","We will go to London","We are going to London for sure","We must go to London"],
+       a:0,
+       why:"Possibilité incertaine → <b>may</b> + base : <span class='en'>We may go to London</span>."},
+      {fr:"Elle devra travailler 7j/7 pendant 3 semaines.",
+       q:"Obligation au futur — quelle phrase ?",
+       opts:["She will have to work 7/7 for 3 weeks","She must work 7/7 since 3 weeks","She should work 7/7 for 3 weeks","She have to work 7/7"],
+       a:0,
+       why:"Obligation au futur → <b>will have to</b> + base : <span class='en'>She will have to work…</span> (have to = obligation ; will = futur)."},
+      {fr:"On doit trouver une solution.",
+       q:"Quelle phrase ?",
+       opts:["We have to find a solution","We should to find a solution","We must to find a solution","We have to found a solution"],
+       a:0,
+       why:"Obligation présente → <b>have to + base</b> : <span class='en'>We have to <b>find</b> a solution</span> (jamais « have to found »)."},
+      {q:"Pour donner un conseil prudent (« tu ferais mieux de… »), on utilise :",
+       opts:["should / had better","must","may","will"],
+       a:0,
+       why:"Conseil → <b>should</b> ou <b>had better (you'd better)</b>. Ex : <span class='en'>You should speak to your manager first</span> / <span class='en'>You'd better be careful</span>."},
+      {fr:"Hier je pouvais (= j'ai pu).",
+       q:"Passé de « can » :",
+       opts:["Yesterday I could","Yesterday I can","Yesterday I will can","Yesterday I am able"],
+       a:0,
+       why:"Le passé de <b>can</b> est <b>could</b>. Et son futur (déjà vu) est <b>will be able to</b>."},
+      {fr:"Il faut que tu leur montres.",
+       q:"Quelle phrase ?",
+       opts:["You have to show them","You must to show them","You should showing them","You have to showed them"],
+       a:0,
+       why:"Obligation → <b>have to + base</b> : <span class='en'>You have to <b>show</b> them</span>. « leur » = <b>them</b>."},
+      {q:"Quelle phrase est INCORRECTE ?",
+       opts:["She will can help you","She will be able to help you","She can help you","She could help you"],
+       a:0,
+       why:"On ne combine jamais deux modaux : <b>« will can » est faux</b>. Il faut <span class='en'>will be able to</span>."}
+    ]
+  },
+
+  usedTo:{
+    title:"Used to / Be used to",
+    tag:"Habitudes passées et présentes",
+    desc:"used to + base (avant, plus maintenant) vs be used to + -ing (être habitué à).",
+    group:"advanced",
+    questions:[
+      {q:"« used to + base verbale » exprime…",
+       opts:["Une habitude passée qui n'existe plus","Une habitude présente","Une obligation","Le futur"],
+       a:0,
+       why:"<b>used to + base</b> = « avant, je faisais… (mais plus maintenant) ». Ex : <span class='en'>I used to work as a cashier</span> (avant, plus aujourd'hui)."},
+      {q:"« to be used to + verbe-ING » exprime…",
+       opts:["Être habitué à quelque chose","Une action unique dans le passé","Une obligation future","Une interdiction"],
+       a:0,
+       why:"<b>be used to + V-ing</b> = « être habitué à ». Ex : <span class='en'>I am used to working in a team</span> (j'y suis habitué)."},
+      {fr:"J'ai l'habitude de courir sous la pluie.",
+       q:"Quelle phrase ?",
+       opts:["I am used to running in the rain","I am used to run in the rain","I have habit to running in the rain","I used to run in the rain"],
+       a:0,
+       why:"« avoir l'habitude de » = <b>be used to + V-ing</b> : <span class='en'>I am used to <b>running</b></span>. Le calque « I have the habit to… » est incorrect."},
+      {fr:"On a l'habitude de recevoir des amis à la maison.",
+       q:"Quelle phrase ?",
+       opts:["We are used to having friends at home","We are used to have friends at home","We have habit to receive friends","We used to have friends at home"],
+       a:0,
+       why:"<b>be used to + V-ing</b> : <span class='en'>We are used to <b>having</b> friends at home</span>. (« recevoir quelqu'un » = <b>to have somebody</b>.)"},
+      {fr:"Avant, je travaillais comme caissier dans un magasin.",
+       q:"Habitude passée révolue — quelle phrase ?",
+       opts:["I used to work as a cashier in a shop","I am used to work as a cashier","I have worked as a cashier","I was used to working as a cashier"],
+       a:0,
+       why:"« avant » + ce n'est plus le cas → <b>used to + base</b> : <span class='en'>I used to <b>work</b> as a cashier</span>."},
+      {fr:"Il n'avait pas l'habitude de demander la permission.",
+       q:"Quelle phrase ?",
+       opts:["He was not used to asking permission","He was not used to ask permission","He didn't use to asking permission","He hadn't habit to ask permission"],
+       a:0,
+       why:"« être habitué à » au passé → <b>was used to + V-ing</b> : <span class='en'>He was not used to <b>asking</b> permission</span>."}
+    ]
+  },
+
+  soNeither:{
+    title:"So / Neither (moi aussi / moi non plus)",
+    tag:"Réponses en écho",
+    desc:"so + auxiliaire + sujet (affirmatif) · neither/nor + auxiliaire + sujet (négatif).",
+    group:"advanced",
+    questions:[
+      {q:"Pour dire « moi aussi » après une phrase AFFIRMATIVE, on dit :",
+       opts:["so + auxiliaire + sujet (so do I, so did we…)","neither + auxiliaire + sujet","me neither","auxiliaire + not"],
+       a:0,
+       why:"Affirmatif → <b>so + aux + sujet</b>. Ex : <span class='en'>They took part, and <b>so did we</b></span>. On peut aussi dire <span class='en'>me too</span> / <span class='en'>I did too</span>."},
+      {q:"Pour dire « moi non plus » après une phrase NÉGATIVE, on dit :",
+       opts:["neither / nor + auxiliaire + sujet (neither did I…)","so + auxiliaire + sujet","me too","auxiliaire + sujet"],
+       a:0,
+       why:"Négatif → <b>neither/nor + aux + sujet</b>. Ex : <span class='en'>She didn't like it, and <b>neither did I</b></span> / <span class='en'>nor did I</span>. On peut aussi dire <span class='en'>Me neither</span>."},
+      {fr:"Elle n'a pas aimé le film, moi non plus.",
+       q:"Quelle phrase ?",
+       opts:["She didn't like the movie, and neither did I","She didn't like the movie, and so did I","She didn't like the movie, and me too","She didn't like the movie, neither I did"],
+       a:0,
+       why:"Phrase négative → <b>neither did I</b> : <span class='en'>and neither did I</span>. (« so did I » serait pour une phrase affirmative.)"},
+      {fr:"Ils ont participé au tournoi, et nous aussi.",
+       q:"Quelle phrase ?",
+       opts:["They took part in the tournament, and so did we","They took part, and neither did we","They took part, and we so did","They took part, and so we did"],
+       a:0,
+       why:"Phrase affirmative → <b>so did we</b> : <span class='en'>and so did we</span>. L'auxiliaire reprend le temps de la phrase (passé → did)."},
+      {fr:"Il a terminé le projet à temps, moi aussi.",
+       q:"Quelle phrase ?",
+       opts:["He finished the project on time, so did I","He finished the project on time, neither did I","He finished on time, so I did too wrong","He finished, and me neither"],
+       a:0,
+       why:"Affirmatif au passé → <b>so did I</b> (ou <span class='en'>me too</span> / <span class='en'>I did too</span>). <span class='en'>so did I</span>."},
+      {fr:"Il n'a pas aimé le film. Moi non plus.",
+       q:"La version courte et orale :",
+       opts:["He didn't like the movie. Me neither.","He didn't like the movie. Me too.","He didn't like the movie. So me.","He didn't like the movie. Neither me too."],
+       a:0,
+       why:"À l'oral, « moi non plus » se dit simplement <b>Me neither</b>. Pour l'affirmatif ce serait <span class='en'>Me too</span>."}
+    ]
+  },
+
+  comparatives:{
+    title:"Comparatifs & superlatifs",
+    tag:"Plus… / le plus…",
+    desc:"-er / -est, more / most, et les irréguliers (good/better/best, far/further).",
+    group:"advanced",
+    questions:[
+      {q:"Pour les adjectifs COURTS, le comparatif se forme avec…",
+       opts:["-er + than (taller than, faster than)","more + adjectif","most + adjectif","-est"],
+       a:0,
+       why:"Adjectif court → <b>adj + -er + than</b>. Ex : <span class='en'>She is taller than me</span>, <span class='en'>faster than</span> (plus vite que)."},
+      {q:"easy / funny / lucky → comparatif ?",
+       opts:["easier / funnier / luckier","more easy / more funny","easyer / funnyer","easiest / funniest"],
+       a:0,
+       why:"Adjectifs en <b>-y</b> : le y devient <b>i</b> + er → <b>easier, funnier, luckier</b>."},
+      {q:"« le meilleur » et « le pire » se disent…",
+       opts:["the best / the worst","the goodest / the baddest","the better / the worse","the most good / the most bad"],
+       a:0,
+       why:"Irréguliers : <b>good → better → the best</b> et <b>bad → worse → the worst</b>."},
+      {fr:"La voiture de mon père est plus rapide que celle de ma mère.",
+       q:"Quelle phrase ?",
+       opts:["My dad's car is faster than my mother's","My dad's car is more fast than my mother","My dad car is faster that my mother","My dad's car is the fastest than my mother's"],
+       a:0,
+       why:"Comparatif court : <b>faster than</b>. Et le possessif : <span class='en'>my dad's car</span>, <span class='en'>my mother's (car)</span>."},
+      {q:"« plus loin » se dit :",
+       opts:["further / farther","more far","farer","forer"],
+       a:0,
+       why:"<b>far → further / farther</b>. Les deux existent (« further » aussi pour « supplémentaire »)."},
+      {fr:"Le plus vieil alpiniste a réalisé l'ascension de l'Everest.",
+       q:"Superlatif — quelle phrase ?",
+       opts:["The oldest mountaineer has climbed Everest","The most old mountaineer has climb Everest","The older mountaineer climbed Everest","The oldest mountaineer have climb Everest"],
+       a:0,
+       why:"Superlatif d'un adjectif court : <b>the + adj + -est</b> → <span class='en'>the oldest</span>. « réaliser l'ascension » = a déjà eu lieu et marquant → present perfect <span class='en'>has climbed</span>."}
+    ]
+  },
+
+  toForIng:{
+    title:"Exprimer le but : To + verbe vs For + -ing",
+    tag:"Pour faire… vs pour la chose elle-même",
+    desc:"to + base = un but (in order to). for + -ing = l'activité elle-même.",
+    group:"advanced",
+    questions:[
+      {q:"Pour exprimer un BUT (« afin de faire qqch »), on utilise :",
+       opts:["to + base verbale (= in order to)","for + verbe-ing","for + base verbale","to + verbe-ing"],
+       a:0,
+       why:"But / objectif → <b>to + base</b> (équivaut à <i>in order to</i>). Ex : <span class='en'>I listen to jazz <b>to relax</b></span> (afin de me détendre)."},
+      {q:"« for + verbe-ING » sert à exprimer…",
+       opts:["L'activité elle-même / l'usage d'une chose","Un but","Une obligation","Une comparaison"],
+       a:0,
+       why:"<b>for + -ing</b> = l'activité / la fonction. Ex : <span class='en'>For reading I wear glasses</span> (pour l'activité de lecture), <span class='en'>for running</span> (pour la course)."},
+      {fr:"J'écoute du jazz pour me détendre.",
+       q:"Quelle phrase ?",
+       opts:["I listen to jazz to relax","I listen to jazz for relaxing","I listen jazz for relax","I listen to jazz for to relax"],
+       a:0,
+       why:"« pour me détendre » = un but → <b>to relax</b> : <span class='en'>I listen to jazz <b>to relax</b></span>."},
+      {fr:"Pour faire l'exercice, tu dois lire les instructions.",
+       q:"Quelle phrase ?",
+       opts:["To do the exercise, you need to read the instructions","For doing the exercise, you need read","To doing the exercise, you must read","For do the exercise, you read"],
+       a:0,
+       why:"But → <b>to + base</b> : <span class='en'>To do the exercise…</span> Et après <i>need</i> → <span class='en'>need to read</span>."},
+      {fr:"Pour lire, je porte des lunettes.",
+       q:"Ici on parle de l'activité de lecture — quelle phrase ?",
+       opts:["For reading I wear glasses","For read I wear glasses","To reading I wear glasses","For to read I wear glasses"],
+       a:0,
+       why:"L'activité elle-même → <b>for + -ing</b> : <span class='en'>For reading</span>. (On pourrait aussi dire <span class='en'>To read, I wear glasses</span> en insistant sur le but.)"}
+    ]
+  },
+
+  smallWords:{
+    title:"Les petits mots qui piègent",
+    tag:"there is/are · some/any · yet · 's",
+    desc:"Ces détails qui font la différence : there is/are, some/any, possessifs, prépositions.",
+    group:"advanced",
+    questions:[
+      {q:"« there is » vs « there are » :",
+       opts:["there is = 1 chose ; there are = plusieurs choses","there is = pluriel ; there are = singulier","ils sont interchangeables","there are s'emploie au passé seulement"],
+       a:0,
+       why:"<b>there is</b> = il y a (1) ; <b>there are</b> = il y a (plusieurs). Ex : <span class='en'>There is a message</span> / <span class='en'>There are messages</span>. Question : <span class='en'>Are there messages?</span>"},
+      {fr:"Il y avait seulement des fruits de mer, du coup je n'ai rien mangé.",
+       q:"Quelle phrase ?",
+       opts:["There was only seafood, so I ate nothing","There were only seafood, so I eaten nothing","It had only seafood, so I didn't ate","There is only seafood, so I eat nothing"],
+       a:0,
+       why:"« fruits de mer » = <b>seafood</b> (indénombrable → <b>was</b>). Passé de eat = <b>ate</b>. <span class='en'>I ate nothing</span> (ou <span class='en'>I didn't eat anything</span>)."},
+      {q:"« something / anything / nothing » : dans une question, on emploie plutôt…",
+       opts:["anything","something","nothing","everything"],
+       a:0,
+       why:"En général : <b>something</b> à l'affirmatif, <b>anything</b> aux questions et négatifs. Ex : <span class='en'>Is there anything else?</span> / <span class='en'>There is nothing else</span>."},
+      {q:"Que signifie « yet » et quel temps déclenche-t-il au passé ?",
+       opts:["« encore / pas encore » → present perfect","« déjà » → prétérit","« toujours » → présent","« jamais » → futur"],
+       a:0,
+       why:"<b>yet</b> = « (pas) encore ». Avec yet, le passé reste lié au présent → <b>present perfect</b>. Ex : <span class='en'>They haven't scored yet</span>."},
+      {fr:"La voiture de ma mère / le téléphone de mon prof.",
+       q:"Comment exprimer la possession ?",
+       opts:["My mother's car / my teacher's phone","The car of my mother / the phone of my teacher","My mother car / my teacher phone","Car's my mother / phone's my teacher"],
+       a:0,
+       why:"Possession en anglais : <b>possesseur + 's + objet</b> → <span class='en'>my mother's car</span>, <span class='en'>my teacher's phone</span>, <span class='en'>Chloé's bicycle</span>."},
+      {q:"« at » vs « in » pour un lieu :",
+       opts:["at = un point précis (un bâtiment) ; in = plus vague / une zone","at = grand ; in = petit","ils sont identiques","in = un bâtiment ; at = un pays"],
+       a:0,
+       why:"<b>at</b> = un point/bâtiment précis (<span class='en'>at the station</span>) ; <b>in</b> = à l'intérieur / zone plus large (<span class='en'>in Paris</span>)."},
+      {fr:"Personne ne va à ce séminaire, ça a l'air plutôt ennuyeux.",
+       q:"Quelle phrase ?",
+       opts:["Nobody will go to this seminar, it looks quite boring","Anybody will go to this seminar, it looks bored","Nobody will go this seminar, it look quite boring","No one go to this seminar, it looks boring"],
+       a:0,
+       why:"<b>Nobody</b> = personne (sujet). « plutôt » = <b>quite / pretty / rather</b>. Et c'est l'ennui qui vient de la chose → <b>boring</b> (pas « bored », qui se dit de la personne)."}
+    ]
+  },
+
+  vocab:{
+    title:"Vocabulaire FR ↔ EN",
+    tag:"Tout le lexique du cours",
+    desc:"Les mots vus en cours : faux-amis, verbes utiles, pièges classiques.",
+    group:"vocab",
+    questions:[
+      {q:"« to hire » signifie :",opts:["engager / embaucher","virer","louer une voiture","payer"],a:0,
+       why:"<b>to hire</b> = engager, embaucher quelqu'un."},
+      {q:"« to dare » signifie :",opts:["oser","détester","réparer","prêter"],a:0,
+       why:"<b>to dare</b> = oser."},
+      {q:"« to earn money » vs « to make money » :",opts:["earn = un salaire régulier ; make = gagner de l'argent de façon aléatoire","l'inverse","aucune différence","earn = dépenser"],a:0,
+       why:"<b>to earn money</b> = toucher un salaire ; <b>to make money</b> = se faire de l'argent (de façon variable, aléatoire)."},
+      {q:"« to tackle » signifie (sens figuré) :",opts:["s'attaquer à (un problème)","abandonner","éviter","reporter"],a:0,
+       why:"<b>to tackle</b> = plaquer (rugby) / <b>s'attaquer à</b> qqch. Ex : <span class='en'>tackle the crime</span>."},
+      {q:"« to release » signifie :",opts:["relâcher / libérer / sortir (un produit)","retenir","réparer","ralentir"],a:0,
+       why:"<b>to release</b> = relâcher, libérer ; aussi « sortir » un film/produit (<span class='en'>release the movie</span>)."},
+      {q:"« to run a business » signifie :",opts:["diriger / gérer une entreprise","courir pour le travail","fermer une entreprise","fonder une entreprise"],a:0,
+       why:"<b>to run a business</b> = diriger / gérer une entreprise."},
+      {q:"« an acquaintance » est :",opts:["une connaissance (pas un ami proche)","un ennemi","un collègue direct","un acquéreur"],a:0,
+       why:"<b>acquaintance</b> = une (simple) connaissance."},
+      {q:"« worrying » signifie :",opts:["inquiétant","fatigant","ennuyeux","rassurant"],a:0,
+       why:"<b>worrying</b> = inquiétant. (À ne pas confondre avec <b>preoccupying</b> = préoccupant.)"},
+      {q:"« lifespan » signifie :",opts:["durée de vie","mode de vie","assurance vie","espace de vie"],a:0,
+       why:"<b>lifespan</b> = durée de vie."},
+      {q:"« to last » signifie :",opts:["durer","durcir","laisser","être dernier"],a:0,
+       why:"<b>to last</b> = durer. Ex : <span class='en'>The movie lasts 3 hours</span>."},
+      {q:"« currency » signifie :",opts:["la devise (euro, dollar…)","le courant","l'actualité","le courage"],a:0,
+       why:"<b>currency</b> = la devise / monnaie d'un pays."},
+      {q:"« wild boar » signifie :",opts:["un sanglier","un ours sauvage","un loup","un cerf"],a:0,
+       why:"<b>wild boar</b> (ou wild hog / wild pig) = un sanglier."},
+      {q:"Faux-ami : « to last » ne veut PAS dire « le dernier ». Mais « actually » signifie :",opts:["en fait / justement","actuellement","activement","réellement à l'instant"],a:0,
+       why:"Faux-ami classique : <b>actually</b> = « en fait », et NON « actuellement » (qui se dit <b>currently / at the moment</b>)."},
+      {q:"« to comply » signifie :",opts:["s'aligner sur / se mettre en règle (avec une loi)","se plaindre","compléter","comploter"],a:0,
+       why:"<b>to comply (with)</b> = se conformer, s'aligner sur des règles/lois."},
+      {q:"« a trial » a deux sens. Lesquels ?",opts:["un essai ET un procès","un triangle et un essai","un trajet et un procès","un tribunal et un test"],a:0,
+       why:"<b>trial</b> = un essai (test) ou un procès (tribunal). Ex : <span class='en'>The trial will not be fair</span>."},
+      {q:"« to gather » signifie :",opts:["rassembler","disperser","oublier","gâcher"],a:0,
+       why:"<b>to gather</b> = rassembler. Ex : <span class='en'>We gathered all the candidates</span>."},
+      {q:"« a waste of time » / « to waste » :",opts:["une perte de temps / gaspiller","un gain de temps / économiser","un emploi du temps / planifier","une pause / se reposer"],a:0,
+       why:"<b>a waste of time</b> = une perte de temps ; <b>to waste</b> = gaspiller (<span class='en'>don't waste your food</span>)."},
+      {q:"« I was meant to » signifie :",opts:["j'étais censé","je le pensais","ça m'était destiné pour toujours","je l'avais mérité"],a:0,
+       why:"<b>I was meant to…</b> = j'étais censé… (≈ <span class='en'>I was supposed to</span>). À distinguer de <b>I had planned to</b> = j'avais prévu."},
+      {q:"« until » signifie :",opts:["jusqu'à","à moins que","sauf","dès que"],a:0,
+       why:"<b>until</b> = jusqu'à. Ex : <span class='en'>You will have to wait until this summer</span>."},
+      {q:"« to look after » signifie :",opts:["s'occuper de / veiller sur","chercher","regarder en arrière","ressembler à"],a:0,
+       why:"<b>to look after</b> = s'occuper de, veiller sur quelqu'un."},
+      {q:"Piège : « fun » vs « funny ». « fun » veut dire :",opts:["agréable, qui amuse (sympa)","drôle (qui fait rire)","bizarre","ennuyeux"],a:0,
+       why:"Le cours insiste : <b>fun</b> = agréable/sympa, <b>funny</b> = drôle (qui fait rire). « It was fun » ≠ « It was funny »."},
+      {q:"« to steal » se conjugue :",opts:["steal → stole → stolen","steal → stealed → stealed","steal → stole → stoled","steal → steel → steelen"],a:0,
+       why:"<b>steal → stole → stolen</b>. Ex : <span class='en'>I bought a stolen car</span> / <span class='en'>They stole phones</span>."},
+      {q:"« to throw » signifie :",opts:["jeter","attraper","tordre","traverser"],a:0,
+       why:"<b>to throw</b> = jeter (throw → threw → thrown)."},
+      {q:"« log in » vs « log on » :",opts:["log in = se connecter avec identifiant ; log on = se connecter sans rien","l'inverse","aucune différence","log in = se déconnecter"],a:0,
+       why:"<b>log in</b> = se connecter avec identifiant/mot de passe ; <b>log on</b> = se connecter (accès ouvert)."},
+      {q:"« enough » se prononce environ « INAF » et signifie :",opts:["assez / suffisamment","encore","jamais","beaucoup"],a:0,
+       why:"<b>enough</b> = assez, suffisamment. Ex : <span class='en'>I didn't have enough money</span>."}
+    ]
+  }
+};
+
+/* =====================================================================
+   EXAMEN BLANC — construit dynamiquement à partir de tous les domaines
+   ===================================================================== */
+function buildExam(){
+  const picks=[];
+  Object.keys(DATA).forEach(id=>{
+    const qs=DATA[id].questions;
+    // 1 à 2 questions par domaine
+    const idxs=shuffle([...Array(qs.length).keys()]).slice(0, qs.length>6?2:1);
+    idxs.forEach(i=>picks.push({...qs[i], _from:DATA[id].title}));
+  });
+  return shuffle(picks).slice(0,20);
+}
+
+/* =====================================================================
+   LEÇONS  —  une fiche de rappel par domaine
+   ===================================================================== */
+const LESSONS={
+  method:`
+    <div class="les-block"><h3>Le réflexe avant TOUTE traduction</h3>
+      <p>Tout le cours tourne autour d'une seule question : <b>quelle est l'action, et quand se passe-t-elle ?</b> En anglais : <span class="en">WHAT happened (action) AND WHEN?</span></p>
+      <div class="les-rule"><b>V =</b> le verbe, ramené à sa forme de base (l'infinitif, sans conjugaison).<br><b>T =</b> le temps (présent, passé, futur, conditionnel).<span class="formula">1) j'écris ma phrase spontanée  →  2) je trouve V et T  →  3) je corrige</span></div></div>
+    <div class="les-block"><h3>Un exemple complet</h3>
+      <p>« Il est sorti avant moi. »</p>
+      <div class="les-ex">
+        <div class="ex"><span class="en">V = go (out)</span><span class="fr">l'action, à l'infinitif</span></div>
+        <div class="ex"><span class="en">T = passé</span><span class="fr">→ prétérit : go devient went</span></div>
+      </div>
+      <p>Résultat : <span class="en">He went out before me.</span></p></div>
+    <div class="les-key"><div class="kt">À retenir</div><p>Ne traduis jamais « au feeling ». Pose toujours <b>V =</b> puis <b>T =</b> : la plupart de tes erreurs viennent d'un temps mal identifié, pas du vocabulaire.</p></div>`,
+
+  structure:`
+    <div class="les-block"><h3>L'ordre des mots change selon le type de phrase</h3>
+      <div class="les-rule"><b>Affirmatif :</b> Sujet + Verbe + Objet<span class="formula">S + V + O   →   He drives a buggy</span></div>
+      <div class="les-rule"><b>Négatif :</b> Sujet + Auxiliaire + NOT + Verbe<span class="formula">S + A + N + V   →   I do not (don't) drive</span></div>
+      <div class="les-rule"><b>Interrogatif :</b> Auxiliaire + Sujet + Verbe<span class="formula">A + S + V   →   Did you love the party?</span></div></div>
+    <div class="les-block"><h3>Le bon auxiliaire selon le temps</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">Présent → DO / DOES</span><span class="fr">Do you work…?</span></div>
+        <div class="ex"><span class="en">Passé → DID</span><span class="fr">Did you finish?</span></div>
+        <div class="ex"><span class="en">Futur → WILL</span><span class="fr">Will you come?</span></div>
+        <div class="ex"><span class="en">Conditionnel → WOULD</span><span class="fr">Would you like…?</span></div>
+      </div></div>
+    <div class="les-warn"><b>Le piège n°1 :</b> après un auxiliaire, le verbe revient TOUJOURS à sa base. <span class="x">When did you bought…</span> → <span class="v">When did you buy…</span>. C'est <i>did</i> qui porte le passé, pas le verbe.</div>`,
+
+  presentSimpleCont:`
+    <div class="les-block"><h3>Deux présents, deux usages</h3>
+      <div class="les-rule"><b>Présent simple</b> = habitude, vérité générale, fait permanent.<span class="formula">She works in a supermarket  ·  He sleeps in his bedroom</span></div>
+      <div class="les-rule"><b>Présent continu</b> = une action en cours, MAINTENANT.<span class="formula">BE + verbe-ING   →   Shh, he is sleeping!</span></div></div>
+    <div class="les-block"><h3>Le contraste à sentir</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">I drive my mum's car</span><span class="fr">habitude (présent simple)</span></div>
+        <div class="ex"><span class="en">I am driving a Ferrari</span><span class="fr">là, maintenant (continu)</span></div>
+      </div></div>
+    <div class="les-warn"><b>Piège classique :</b> n'oublie jamais le verbe BE au continu. <span class="x">It not raining</span> → <span class="v">It is not raining</span>.</div>
+    <div class="les-key"><div class="kt">Le test</div><p>Demande-toi : « est-ce vrai <b>en général</b> (→ simple) ou <b>en ce moment précis</b> (→ continu) ? »</p></div>`,
+
+  preterit:`
+    <div class="les-block"><h3>Quand l'employer</h3>
+      <p>Le prétérit = une action <b>passée et terminée</b>. Indices : <span class="en">ago, yesterday, last week, when…</span> (temps révolu).</p></div>
+    <div class="les-block"><h3>Verbes réguliers : + ed</h3>
+      <div class="les-rule">base + <b>-ed</b><span class="formula">walk → walked   ·   wait → waited</span></div>
+      <p>Prononciation : le <b>-ed</b> se dit « id » après un <b>t</b> ou un <b>d</b> (<span class="en">waited, recommended</span>), sinon souvent « t » (<span class="en">walked</span>).</p></div>
+    <div class="les-block"><h3>Verbes irréguliers : 2e colonne</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">go → went</span><span class="fr">aller</span></div>
+        <div class="ex"><span class="en">buy → bought</span><span class="fr">acheter</span></div>
+        <div class="ex"><span class="en">eat → ate</span><span class="fr">manger</span></div>
+        <div class="ex"><span class="en">see → saw</span><span class="fr">voir</span></div>
+      </div>
+      <p>👉 Ils ont une <b>page entière</b> dans cet outil — va t'entraîner avec les cartes !</p></div>
+    <div class="les-warn"><b>LA règle d'or du négatif :</b> <span class="x">I didn't saw</span> → <span class="v">I didn't see</span>. Après <i>didn't</i>, on remet la base. Idem aux questions.</div>`,
+
+  presentPerfect:`
+    <div class="les-block"><h3>Construction</h3>
+      <div class="les-rule"><b>have / has + participe passé</b> (la 3e colonne des irréguliers)<span class="formula">I have lost my keys  ·  She has gone</span></div></div>
+    <div class="les-block"><h3>Quand le choisir plutôt que le prétérit</h3>
+      <p>Quand c'est du passé <b>mais encore lié au présent</b> (pas de date précise). Le cours résume : « si c'est du passé et que c'est <b>toujours d'actualité</b>, c'est du present perfect ».</p>
+      <p>Indices : <span class="en">ever, never, yet, already, just, still</span>.</p>
+      <div class="les-ex">
+        <div class="ex"><span class="en">I have just finished it</span><span class="fr">je viens de le finir</span></div>
+        <div class="ex"><span class="en">They haven't scored yet</span><span class="fr">ils n'ont pas encore marqué</span></div>
+        <div class="ex"><span class="en">Have you ever eaten…?</span><span class="fr">as-tu déjà mangé…?</span></div>
+        <div class="ex"><span class="en">He still hasn't replied</span><span class="fr">il n'a toujours pas répondu</span></div>
+      </div></div>
+    <div class="les-warn"><b>Prétérit OU present perfect ?</b> Avec une date finie (<span class="en">yesterday, in 2010</span>) → prétérit. Sans date, lien avec maintenant → present perfect. <span class="x">I have seen it yesterday</span> → <span class="v">I saw it yesterday</span>.</div>`,
+
+  ppContinuous:`
+    <div class="les-block"><h3>Construction</h3>
+      <div class="les-rule"><b>have / has + been + verbe-ING</b><span class="formula">I have been taking English lessons…</span></div>
+      <p>Pour une action commencée dans le passé et <b>toujours en cours</b> aujourd'hui.</p></div>
+    <div class="les-block"><h3>SINCE vs FOR — le point clé</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">SINCE</span><span class="fr">depuis un POINT de départ : since 2pm, since 2023, since last summer</span></div>
+        <div class="ex"><span class="en">FOR</span><span class="fr">depuis une DURÉE : for 3 hours, for 6 months</span></div>
+      </div>
+      <div class="les-ex">
+        <div class="ex"><span class="en">…sleeping since 6am</span><span class="fr">depuis 6h (un point)</span></div>
+        <div class="ex"><span class="en">…driving for 3 hours</span><span class="fr">depuis 3h (une durée)</span></div>
+      </div></div>
+    <div class="les-key"><div class="kt">Astuce</div><p><b>Since</b> = une heure/date précise (horloge ou calendrier). <b>For</b> = un nombre + une unité de temps.</p></div>`,
+
+  future:`
+    <div class="les-block"><h3>Will vs Be going to</h3>
+      <div class="les-rule"><b>WILL</b> = décision prise sur le moment, ou prédiction.<span class="formula">Ok, I will call her   ·   négatif : won't</span></div>
+      <div class="les-rule"><b>BE GOING TO</b> = un plan déjà prévu, ou une prédiction basée sur une preuve.<span class="formula">Tonight I am going to go to the gym   ·   It's going to rain (je vois les nuages)</span></div></div>
+    <div class="les-block"><h3>Exemples</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">I won't play next Sunday</span><span class="fr">je ne jouerai pas dimanche</span></div>
+        <div class="ex"><span class="en">My dad is going to call you</span><span class="fr">c'est prévu</span></div>
+      </div></div>
+    <div class="les-warn"><b>Jamais deux modaux !</b> Le futur de <i>can</i> n'est pas « will can ». <span class="x">I will can help</span> → <span class="v">I will be able to help</span>.</div>`,
+
+  conditional:`
+    <div class="les-block"><h3>1er conditionnel — situation réaliste</h3>
+      <div class="les-rule">If + <b>présent</b> … , <b>will</b> + base<span class="formula">If it rains, we will stay home</span></div></div>
+    <div class="les-block"><h3>2e conditionnel — situation imaginaire</h3>
+      <div class="les-rule">If + <b>prétérit</b> … , <b>would</b> + base<span class="formula">If I had more time, I would travel more</span></div>
+      <div class="les-ex">
+        <div class="ex"><span class="en">If I won the lottery…</span><span class="fr">imaginaire → would</span></div>
+        <div class="ex"><span class="en">…I would buy a sportscar</span><span class="fr">résultat hypothétique</span></div>
+      </div></div>
+    <div class="les-warn"><b>Deux pièges :</b> (1) jamais <i>would</i> juste après <i>if</i>. (2) avec BE au 2e conditionnel, on dit <b>were</b> à toutes les personnes : <span class="x">If I was you</span> → <span class="v">If I were you</span>.</div>`,
+
+  modals:`
+    <div class="les-block"><h3>Le bon modal pour chaque nuance</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">can / could</span><span class="fr">capacité (futur : will be able to)</span></div>
+        <div class="ex"><span class="en">may / might</span><span class="fr">possibilité : il se peut que…</span></div>
+        <div class="ex"><span class="en">should / had better</span><span class="fr">conseil : tu ferais mieux de…</span></div>
+        <div class="ex"><span class="en">have to / must</span><span class="fr">obligation</span></div>
+      </div></div>
+    <div class="les-block"><h3>Exemples</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">I may arrive late</span><span class="fr">il se peut que j'arrive en retard</span></div>
+        <div class="ex"><span class="en">We have to find a solution</span><span class="fr">on doit trouver…</span></div>
+        <div class="ex"><span class="en">She will have to work</span><span class="fr">obligation au futur</span></div>
+        <div class="ex"><span class="en">You should speak to him</span><span class="fr">conseil</span></div>
+      </div></div>
+    <div class="les-warn"><b>Après un modal, base verbale.</b> <span class="x">We have to found</span> → <span class="v">We have to find</span>. Et jamais deux modaux ensemble.</div>`,
+
+  usedTo:`
+    <div class="les-block"><h3>Deux structures à ne pas confondre</h3>
+      <div class="les-rule"><b>used to + base</b> = une habitude passée qui n'existe plus.<span class="formula">I used to work as a cashier  (avant, plus maintenant)</span></div>
+      <div class="les-rule"><b>be used to + verbe-ING</b> = être habitué à quelque chose.<span class="formula">I am used to working in a team</span></div></div>
+    <div class="les-block"><h3>Exemples</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">I am used to running</span><span class="fr">j'ai l'habitude de courir</span></div>
+        <div class="ex"><span class="en">He was not used to asking</span><span class="fr">il n'avait pas l'habitude de demander</span></div>
+      </div></div>
+    <div class="les-warn"><b>Oublie le calque français :</b> <span class="x">I have the habit to work</span> → <span class="v">I am used to working</span> (be used to + ING).</div>`,
+
+  soNeither:`
+    <div class="les-block"><h3>Répondre « moi aussi / moi non plus »</h3>
+      <div class="les-rule"><b>Après une phrase AFFIRMATIVE</b> (moi aussi) : so + auxiliaire + sujet.<span class="formula">They took part, and so did we   ·   ou : me too</span></div>
+      <div class="les-rule"><b>Après une phrase NÉGATIVE</b> (moi non plus) : neither / nor + auxiliaire + sujet.<span class="formula">She didn't like it, and neither did I   ·   ou : me neither</span></div></div>
+    <div class="les-block"><h3>Le détail qui compte</h3>
+      <p>L'auxiliaire reprend le <b>temps</b> de la phrase : passé → <i>did</i>, présent → <i>do/does</i>, etc.</p>
+      <div class="les-ex">
+        <div class="ex"><span class="en">…and so did I</span><span class="fr">affirmatif passé</span></div>
+        <div class="ex"><span class="en">…and neither did I</span><span class="fr">négatif passé</span></div>
+      </div></div>
+    <div class="les-key"><div class="kt">Mémo</div><p><b>SO</b> = positif (« aussi »). <b>NEITHER / NOR</b> = négatif (« non plus »).</p></div>`,
+
+  comparatives:`
+    <div class="les-block"><h3>Comparatif (plus… que)</h3>
+      <div class="les-rule"><b>Adjectif court</b> : adj + -er + than<span class="formula">taller than   ·   faster than</span></div>
+      <div class="les-rule"><b>Adjectif long</b> : more + adjectif + than<span class="formula">more interesting than</span></div>
+      <p>Adjectifs en <b>-y</b> : le y devient i → <span class="en">easy → easier</span>, <span class="en">funny → funnier</span>.</p></div>
+    <div class="les-block"><h3>Superlatif (le plus…) &amp; irréguliers</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">the oldest</span><span class="fr">le plus vieux</span></div>
+        <div class="ex"><span class="en">good → better → the best</span><span class="fr">bon / meilleur / le meilleur</span></div>
+        <div class="ex"><span class="en">bad → worse → the worst</span><span class="fr">mauvais / pire / le pire</span></div>
+        <div class="ex"><span class="en">far → further / farther</span><span class="fr">loin / plus loin</span></div>
+      </div></div>`,
+
+  toForIng:`
+    <div class="les-block"><h3>Deux façons de dire « pour »</h3>
+      <div class="les-rule"><b>to + base</b> = un BUT (= in order to).<span class="formula">I listen to jazz to relax  (afin de me détendre)</span></div>
+      <div class="les-rule"><b>for + verbe-ING</b> = l'ACTIVITÉ elle-même / la fonction.<span class="formula">For reading I wear glasses  (pour l'activité de lecture)</span></div></div>
+    <div class="les-block"><h3>Exemples</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">To do the exercise, read the rules</span><span class="fr">but → to + base</span></div>
+        <div class="ex"><span class="en">a tool for running the system</span><span class="fr">fonction → for + ING</span></div>
+      </div></div>
+    <div class="les-key"><div class="kt">Test rapide</div><p>« pour <b>faire</b> quelque chose » (objectif) → <b>to + base</b>. « pour <b>la chose</b> elle-même » → <b>for + -ing</b>.</p></div>`,
+
+  smallWords:`
+    <div class="les-block"><h3>There is / There are</h3>
+      <div class="les-rule"><b>there is</b> = il y a (1)  ·  <b>there are</b> = il y a (plusieurs)<span class="formula">There is a message  /  There are messages  /  Are there messages?</span></div></div>
+    <div class="les-block"><h3>Some / Any · something / anything / nothing</h3>
+      <p><b>some</b> à l'affirmatif, <b>any</b> aux questions et négatifs. Idem : <b>something</b> (+) / <b>anything</b> (?/–) / <b>nothing</b>.</p>
+      <div class="les-ex">
+        <div class="ex"><span class="en">Is there anything else?</span><span class="fr">question → any</span></div>
+        <div class="ex"><span class="en">There is nothing else</span><span class="fr">rien d'autre</span></div>
+      </div></div>
+    <div class="les-block"><h3>Le possessif ' s &amp; « yet »</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">my mother's car</span><span class="fr">la voiture de ma mère</span></div>
+        <div class="ex"><span class="en">…yet</span><span class="fr">(pas) encore → present perfect</span></div>
+      </div>
+      <p>Lieu : <b>at</b> = un point précis (<span class="en">at the station</span>)  ·  <b>in</b> = une zone (<span class="en">in Paris</span>).</p></div>`,
+
+  vocab:`
+    <div class="les-block"><h3>Comment réviser le vocabulaire</h3>
+      <p>Le quiz « Vocabulaire » couvre tous les mots du cours. Avant de le lancer, voici les <b>faux-amis et pièges</b> qui reviennent le plus :</p></div>
+    <div class="les-block"><h3>Les faux-amis à connaître</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">actually</span><span class="fr">= en fait (PAS « actuellement » = currently)</span></div>
+        <div class="ex"><span class="en">fun ≠ funny</span><span class="fr">fun = sympa · funny = drôle</span></div>
+        <div class="ex"><span class="en">to apply</span><span class="fr">postuler (PAS « to candidate »)</span></div>
+        <div class="ex"><span class="en">seafood</span><span class="fr">fruits de mer (PAS « fruits of sea »)</span></div>
+        <div class="ex"><span class="en">to last</span><span class="fr">durer</span></div>
+        <div class="ex"><span class="en">trial</span><span class="fr">essai OU procès</span></div>
+      </div></div>
+    <div class="les-block"><h3>Quelques verbes utiles</h3>
+      <div class="les-ex">
+        <div class="ex"><span class="en">to hire</span><span class="fr">engager</span></div>
+        <div class="ex"><span class="en">to tackle</span><span class="fr">s'attaquer à</span></div>
+        <div class="ex"><span class="en">to release</span><span class="fr">sortir / libérer</span></div>
+        <div class="ex"><span class="en">to gather</span><span class="fr">rassembler</span></div>
+      </div></div>
+    <div class="les-key"><div class="kt">Conseil</div><p>Note chaque nouveau mot avec une <b>phrase exemple</b>, pas juste la traduction. Tu le retiendras bien mieux en contexte.</p></div>`
+};
+
+/* =====================================================================
+   VERBES IRRÉGULIERS  —  ★ = rencontré dans le cours
+   {b: base, p: prétérit (V2), pp: participe passé (V3), fr, c: dans le cours}
+   ===================================================================== */
+const IRREGULAR=[
+  // --- trois formes différentes ---
+  {b:"be",p:"was/were",pp:"been",fr:"être",c:true},
+  {b:"become",p:"became",pp:"become",fr:"devenir"},
+  {b:"begin",p:"began",pp:"begun",fr:"commencer"},
+  {b:"break",p:"broke",pp:"broken",fr:"casser",c:true},
+  {b:"choose",p:"chose",pp:"chosen",fr:"choisir",c:true},
+  {b:"come",p:"came",pp:"come",fr:"venir",c:true},
+  {b:"do",p:"did",pp:"done",fr:"faire",c:true},
+  {b:"drink",p:"drank",pp:"drunk",fr:"boire",c:true},
+  {b:"drive",p:"drove",pp:"driven",fr:"conduire",c:true},
+  {b:"eat",p:"ate",pp:"eaten",fr:"manger",c:true},
+  {b:"fall",p:"fell",pp:"fallen",fr:"tomber"},
+  {b:"fly",p:"flew",pp:"flown",fr:"voler (en avion)"},
+  {b:"forget",p:"forgot",pp:"forgotten",fr:"oublier",c:true},
+  {b:"give",p:"gave",pp:"given",fr:"donner",c:true},
+  {b:"go",p:"went",pp:"gone",fr:"aller",c:true},
+  {b:"grow",p:"grew",pp:"grown",fr:"grandir / pousser"},
+  {b:"know",p:"knew",pp:"known",fr:"savoir / connaître",c:true},
+  {b:"ride",p:"rode",pp:"ridden",fr:"monter (vélo/cheval)"},
+  {b:"ring",p:"rang",pp:"rung",fr:"sonner / appeler",c:true},
+  {b:"rise",p:"rose",pp:"risen",fr:"se lever / monter"},
+  {b:"run",p:"ran",pp:"run",fr:"courir",c:true},
+  {b:"see",p:"saw",pp:"seen",fr:"voir",c:true},
+  {b:"show",p:"showed",pp:"shown",fr:"montrer",c:true},
+  {b:"sing",p:"sang",pp:"sung",fr:"chanter"},
+  {b:"speak",p:"spoke",pp:"spoken",fr:"parler",c:true},
+  {b:"steal",p:"stole",pp:"stolen",fr:"voler / dérober",c:true},
+  {b:"swim",p:"swam",pp:"swum",fr:"nager"},
+  {b:"take",p:"took",pp:"taken",fr:"prendre",c:true},
+  {b:"throw",p:"threw",pp:"thrown",fr:"jeter / lancer",c:true},
+  {b:"wake",p:"woke",pp:"woken",fr:"se réveiller",c:true},
+  {b:"wear",p:"wore",pp:"worn",fr:"porter (un vêtement)"},
+  {b:"write",p:"wrote",pp:"written",fr:"écrire"},
+  // --- prétérit = participe passé ---
+  {b:"bring",p:"brought",pp:"brought",fr:"apporter"},
+  {b:"build",p:"built",pp:"built",fr:"construire"},
+  {b:"buy",p:"bought",pp:"bought",fr:"acheter",c:true},
+  {b:"catch",p:"caught",pp:"caught",fr:"attraper",c:true},
+  {b:"feed",p:"fed",pp:"fed",fr:"nourrir"},
+  {b:"feel",p:"felt",pp:"felt",fr:"ressentir"},
+  {b:"find",p:"found",pp:"found",fr:"trouver",c:true},
+  {b:"get",p:"got",pp:"got / gotten",fr:"obtenir / recevoir",c:true},
+  {b:"have",p:"had",pp:"had",fr:"avoir",c:true},
+  {b:"hear",p:"heard",pp:"heard",fr:"entendre",c:true},
+  {b:"hold",p:"held",pp:"held",fr:"tenir"},
+  {b:"keep",p:"kept",pp:"kept",fr:"garder"},
+  {b:"lead",p:"led",pp:"led",fr:"mener / guider"},
+  {b:"leave",p:"left",pp:"left",fr:"partir / laisser",c:true},
+  {b:"lend",p:"lent",pp:"lent",fr:"prêter"},
+  {b:"lose",p:"lost",pp:"lost",fr:"perdre",c:true},
+  {b:"make",p:"made",pp:"made",fr:"faire / fabriquer",c:true},
+  {b:"mean",p:"meant",pp:"meant",fr:"signifier",c:true},
+  {b:"meet",p:"met",pp:"met",fr:"rencontrer",c:true},
+  {b:"pay",p:"paid",pp:"paid",fr:"payer",c:true},
+  {b:"say",p:"said",pp:"said",fr:"dire",c:true},
+  {b:"sell",p:"sold",pp:"sold",fr:"vendre",c:true},
+  {b:"send",p:"sent",pp:"sent",fr:"envoyer",c:true},
+  {b:"sit",p:"sat",pp:"sat",fr:"s'asseoir"},
+  {b:"sleep",p:"slept",pp:"slept",fr:"dormir",c:true},
+  {b:"spend",p:"spent",pp:"spent",fr:"dépenser / passer (du temps)",c:true},
+  {b:"stand",p:"stood",pp:"stood",fr:"être debout"},
+  {b:"teach",p:"taught",pp:"taught",fr:"enseigner"},
+  {b:"tell",p:"told",pp:"told",fr:"dire / raconter",c:true},
+  {b:"think",p:"thought",pp:"thought",fr:"penser",c:true},
+  {b:"understand",p:"understood",pp:"understood",fr:"comprendre"},
+  {b:"win",p:"won",pp:"won",fr:"gagner",c:true},
+  // --- forme invariable (base = prétérit = participe passé) ---
+  {b:"cost",p:"cost",pp:"cost",fr:"coûter"},
+  {b:"cut",p:"cut",pp:"cut",fr:"couper"},
+  {b:"hit",p:"hit",pp:"hit",fr:"frapper / heurter",c:true},
+  {b:"hurt",p:"hurt",pp:"hurt",fr:"blesser / faire mal"},
+  {b:"let",p:"let",pp:"let",fr:"laisser / permettre"},
+  {b:"put",p:"put",pp:"put",fr:"mettre / poser",c:true},
+  {b:"read",p:"read",pp:"read",fr:"lire — ⚠ se prononce « rèd » au passé",c:true},
+  {b:"set",p:"set",pp:"set",fr:"poser / régler"},
+  {b:"shut",p:"shut",pp:"shut",fr:"fermer"}
+];
+
+/* ===================== LEÇONS : navigation ===================== */
+let currentLessonId=null;
+function openLesson(id){
+  currentLessonId=id;
+  $('#lesKicker').textContent='Fiche · '+(DATA[id].tag||'révision');
+  $('#lesTitle').textContent=DATA[id].title;
+  $('#lesBody').innerHTML=LESSONS[id]||'<p>Fiche à venir.</p>';
+  $('#lesQuizBtn').onclick=()=>startQuiz(id);
+  showScreen('lesson');window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===================== VERBES IRRÉGULIERS ===================== */
+function pat(v){if(v.b===v.p&&v.p===v.pp)return'inv';if(v.p===v.pp)return'2eq3';return'diff';}
+function openIrregular(){showScreen('irregular');$('#ivSearch').value='';renderIVTable('');setIVTab('table');window.scrollTo({top:0,behavior:'smooth'});}
+function ivFilter(){renderIVTable($('#ivSearch').value);}
+function renderIVTable(filter){
+  const f=(filter||'').trim().toLowerCase();
+  const groups=[
+    {key:'inv',  gh:'Forme invariable',          gsub:'Les plus faciles : base = prétérit = participe passé.'},
+    {key:'2eq3', gh:'Prétérit = participe passé', gsub:'La 2e et la 3e colonne sont identiques.'},
+    {key:'diff', gh:'Trois formes différentes',   gsub:'Les plus exigeants : tout change. À travailler en priorité.'}
+  ];
+  let html='';
+  groups.forEach(g=>{
+    let rows=IRREGULAR.filter(v=>pat(v)===g.key && (!f || v.b.toLowerCase().includes(f)||v.p.toLowerCase().includes(f)||v.pp.toLowerCase().includes(f)||v.fr.toLowerCase().includes(f)));
+    if(!rows.length)return;
+    rows=rows.slice().sort((a,b)=>a.b.localeCompare(b.b));
+    html+='<div class="iv-group"><div class="gh">'+g.gh+'</div><div class="gsub">'+g.gsub+' &nbsp;('+rows.length+')</div><div class="iv-scroll"><table class="iv-table"><thead><tr><th>Base</th><th>Prétérit</th><th>Part. passé</th><th>Français</th></tr></thead><tbody>';
+    rows.forEach(v=>{html+='<tr><td class="base">'+(v.c?'<span class="star">★</span> ':'')+v.b+'</td><td class="v2">'+v.p+'</td><td class="v3">'+v.pp+'</td><td class="fr">'+v.fr+'</td></tr>';});
+    html+='</tbody></table></div></div>';
+  });
+  if(!html)html='<div class="iv-empty">Aucun verbe ne correspond à « '+filter+' ».</div>';
+  $('#ivGroups').innerHTML=html;
+}
+
+/* ---- Cartes (flashcards) ---- */
+let fc={deck:[],total:0,known:0,flipped:false,set:'course'};
+function setIVTab(tab){
+  const t=(tab==='table');
+  $('#ivTableMode').style.display=t?'block':'none';
+  $('#ivTrainMode').style.display=t?'none':'block';
+  $('#segTable').classList.toggle('on',t);
+  $('#segTrain').classList.toggle('on',!t);
+  if(!t && fc.total===0)startFC();
+}
+function setFCSet(set){
+  fc.set=set;
+  $('#fcSetCourse').classList.toggle('on',set==='course');
+  $('#fcSetAll').classList.toggle('on',set==='all');
+  startFC();
+}
+function startFC(){
+  const pool=(fc.set==='course')?IRREGULAR.filter(v=>v.c):IRREGULAR.slice();
+  fc.deck=shuffle(pool);fc.total=pool.length;fc.known=0;fc.flipped=false;
+  $('#fcLive').style.display='block';$('#fcDone').style.display='none';
+  renderFC();
+}
+function renderFC(){
+  $('#fcActions').style.display='none';
+  const card=$('#flashcard');card.classList.remove('flipped');fc.flipped=false;
+  $('#fcBar').style.width=(fc.total?(fc.known/fc.total*100):0)+'%';
+  $('#fcRemain').textContent=fc.deck.length+' carte'+(fc.deck.length>1?'s':'')+' à voir';
+  $('#fcKnown').textContent=fc.known+' / '+fc.total+' su';
+  if(fc.deck.length===0){
+    $('#fcLive').style.display='none';
+    $('#fcDone').style.display='block';
+    $('#fcDone').innerHTML='<div class="fc-done"><h3>🎉 Série terminée !</h3><p>Tu as validé les '+fc.total+' verbes de cette série. Reviens demain et refais-la : la répétition, c\'est ce qui ancre les verbes pour de bon.</p><button class="btn btn-primary" onclick="startFC()">↻ Recommencer</button></div>';
+    return;
+  }
+  const v=fc.deck[0];
+  $('#fcBase').textContent=v.b;
+  $('#fcFr').textContent=v.fr;
+  $('#fcV2').textContent=v.p;
+  $('#fcV3').textContent=v.pp;
+  $('#fcTap').style.display='block';
+}
+function flipFC(){
+  if(fc.deck.length===0||fc.flipped)return;
+  fc.flipped=true;
+  $('#flashcard').classList.add('flipped');
+  $('#fcActions').style.display='flex';
+  $('#fcTap').style.display='none';
+}
+function gradeFC(known){
+  if(fc.deck.length===0)return;
+  if(known){fc.known++;fc.deck.shift();}
+  else{const v=fc.deck.shift();fc.deck.push(v);}
+  renderFC();
+}
+
+/* ===================== ÉTAT & UTILITAIRES ===================== */
+let current={id:null, qs:[], i:0, score:0, answered:false, wrong:[], isExam:false};
+let best={}; // {domainId: percent}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const $=s=>document.querySelector(s);
+
+/* ===================== PERSISTANCE (défensive) ===================== */
+async function loadBest(){
+  try{
+    if(typeof window!=='undefined' && window.storage && window.storage.list){
+      const res=await window.storage.list('best:');
+      if(res && res.keys){
+        for(const k of res.keys){
+          try{const r=await window.storage.get(k);if(r&&r.value)best[k.replace('best:','')]=JSON.parse(r.value);}catch(e){}
+        }
+        renderHome();
+      }
+    }
+  }catch(e){/* pas de storage : on continue en mémoire */}
+}
+async function saveBest(id,pct){
+  const prev=best[id]||0;
+  if(pct>prev){best[id]=pct;
+    try{if(window.storage&&window.storage.set)await window.storage.set('best:'+id,JSON.stringify(pct));}catch(e){}
+  }
+}
+async function resetProgress(){
+  best={};
+  try{
+    if(window.storage&&window.storage.list){
+      const res=await window.storage.list('best:');
+      if(res&&res.keys){for(const k of res.keys){try{await window.storage.delete(k);}catch(e){}}}
+    }
+  }catch(e){}
+  renderHome();
+}
+
+/* ===================== RENDU ACCUEIL ===================== */
+function renderHome(){
+  const groups={core:'#grid-core',tenses:'#grid-tenses',advanced:'#grid-advanced',vocab:'#grid-vocab'};
+  Object.values(groups).forEach(sel=>$(sel).innerHTML='');
+  let order=0;
+  Object.keys(DATA).forEach(id=>{
+    const d=DATA[id];
+    const sel=groups[d.group]||'#grid-advanced';
+    const n=d.questions.length;
+    const bp=best[id];
+    const pill = (bp!=null)
+      ? `<span class="pill done">★ Record ${bp}%</span>`
+      : `<span class="pill">Nouveau</span>`;
+    const card=document.createElement('div');
+    card.className='card';
+    card.style.animationDelay=(order*0.04)+'s';order++;
+    card.setAttribute('aria-label',d.title);
+    card.innerHTML=`
+      <span class="num">${String(order).padStart(2,'0')}</span>
+      <h3>${d.title}</h3>
+      <div class="desc">${d.desc}</div>
+      <div class="meta"><span class="qcount">${n} questions</span>${pill}</div>
+      <div class="card-foot">
+        <button class="card-btn lesson">📖 Leçon</button>
+        <button class="card-btn quiz">✎ Quiz</button>
+      </div>`;
+    card.querySelector('.lesson').onclick=()=>openLesson(id);
+    card.querySelector('.quiz').onclick=()=>startQuiz(id);
+    $(sel).appendChild(card);
+  });
+  // Examen blanc
+  const exam=document.createElement('button');
+  exam.className='card exam';
+  exam.onclick=()=>startExam();
+  const ebp=best['exam'];
+  exam.innerHTML=`
+    <span class="exam-ico">∑</span>
+    <div>
+      <span class="num">RÉVISION FINALE</span>
+      <h3>Examen blanc</h3>
+      <div class="desc">20 questions tirées au hasard de TOUS les domaines.${ebp!=null?` &nbsp;★ Record : ${ebp}%`:''}</div>
+    </div>
+    <span class="exam-go">Lancer →</span>`;
+  $('#grid-vocab').appendChild(exam);
+}
+
+/* ===================== LANCEMENT ===================== */
+function startQuiz(id){
+  const d=DATA[id];
+  current={id, qs:shuffle(d.questions), i:0, score:0, answered:false, wrong:[], isExam:false, dname:d.title, tag:d.tag};
+  enterQuiz();
+}
+function startExam(){
+  current={id:'exam', qs:buildExam(), i:0, score:0, answered:false, wrong:[], isExam:true, dname:'Examen blanc', tag:'Révision finale — tous domaines'};
+  enterQuiz();
+}
+function enterQuiz(){
+  showScreen('quiz');
+  $('#qTotal').textContent=current.qs.length;
+  $('#domName').textContent=current.dname;
+  renderQuestion();
+}
+
+/* ===================== QUESTION ===================== */
+function renderQuestion(){
+  const q=current.qs[current.i];
+  current.answered=false;
+  $('#qNow').textContent=current.i+1;
+  $('#scoreNow').textContent=current.score;
+  $('#progBar').style.width=((current.i)/current.qs.length*100)+'%';
+  $('#qTag').textContent= current.isExam ? (q._from||current.tag) : current.tag;
+
+  // Phrase FR (contexte)
+  const frEl=$('#qFr');
+  if(q.fr){frEl.style.display='block';frEl.textContent=q.fr;}
+  else{frEl.style.display='none';}
+
+  $('#qText').innerHTML=q.q;
+
+  // Options (mélangées, en gardant la bonne réponse traquée)
+  const optsWrap=$('#opts');optsWrap.innerHTML='';
+  const order=shuffle([...Array(q.opts.length).keys()]);
+  current._order=order;
+  const keys=['A','B','C','D','E'];
+  order.forEach((origIdx,pos)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.dataset.orig=origIdx;
+    b.innerHTML=`<span class="key">${keys[pos]}</span><span class="otxt">${q.opts[origIdx]}</span><span class="mark"></span>`;
+    b.onclick=()=>choose(origIdx,b);
+    optsWrap.appendChild(b);
+  });
+
+  // reset explain + bouton
+  const ex=$('#explain');ex.className='explain';
+  $('#nextBtn').disabled=true;
+  $('#nextBtn').textContent='Valider une réponse';
+  $('#hintKey').style.display='block';
+}
+
+function choose(origIdx,btn){
+  if(current.answered)return;
+  current.answered=true;
+  const q=current.qs[current.i];
+  const correct=q.a;
+  const allBtns=[...document.querySelectorAll('.opt')];
+  allBtns.forEach(b=>{
+    b.disabled=true;
+    const o=parseInt(b.dataset.orig);
+    if(o===correct){b.classList.add('correct');b.querySelector('.mark').textContent='✓';}
+    else if(o===origIdx){b.classList.add('wrong');b.querySelector('.mark').textContent='✗';}
+    else{b.classList.add('dim');}
+  });
+
+  const ok=(origIdx===correct);
+  if(ok)current.score++;
+  else current.wrong.push({q:q.q,fr:q.fr,good:q.opts[correct],your:q.opts[origIdx]});
+  $('#scoreNow').textContent=current.score;
+
+  const ex=$('#explain');
+  ex.className='explain show '+(ok?'ok':'no');
+  $('#eHead').innerHTML=ok?'✓ &nbsp;Correct !':'✗ &nbsp;Pas tout à fait';
+  let body=q.why;
+  if(!ok)body=`La bonne réponse était <b>« ${q.opts[correct]} »</b>.<br>`+body;
+  $('#eBody').innerHTML=body;
+
+  const nb=$('#nextBtn');
+  nb.disabled=false;
+  nb.textContent = (current.i===current.qs.length-1) ? 'Voir mon résultat →' : 'Question suivante →';
+  $('#hintKey').style.display='none';
+  nb.focus();
+}
+
+function nextQuestion(){
+  if(!current.answered)return;
+  if(current.i<current.qs.length-1){current.i++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+  else finish();
+}
+
+/* ===================== RÉSULTATS ===================== */
+function finish(){
+  const total=current.qs.length;
+  const pct=Math.round(current.score/total*100);
+  saveBest(current.id,pct);
+  showScreen('results');
+
+  // anneau animé
+  const circ=465, off=circ-(pct/100*circ);
+  const ring=$('#ringFill');
+  let col=pct>=80?'var(--good)':pct>=50?'var(--gold)':'var(--bad)';
+  ring.setAttribute('stroke',col);
+  ring.style.strokeDashoffset=circ;
+  setTimeout(()=>{ring.style.strokeDashoffset=off;},60);
+  $('#rPct').textContent=pct+'%';
+  $('#rFrac').textContent=current.score+' / '+total;
+
+  let title,verdict;
+  if(pct===100){title='Sans-faute ! 🏆';verdict='Maîtrise totale de ce domaine. Tu peux passer à la suite ou tenter l\'examen blanc.';}
+  else if(pct>=80){title='Excellent !';verdict='Tu maîtrises bien. Relis juste les explications des questions ratées et ce sera parfait.';}
+  else if(pct>=50){title='En bonne voie';verdict='Les bases sont là. Reprends les points marqués en rouge ci-dessous — c\'est exactement là qu\'il faut bosser.';}
+  else{title='À retravailler';verdict='Pas de panique : relis les explications, refais le domaine, et la règle finira par devenir un réflexe.';}
+  $('#rTitle').textContent=title;
+  $('#rVerdict').textContent=verdict;
+
+  // revue des erreurs
+  const wrap=$('#reviewWrap');
+  if(current.wrong.length===0){
+    wrap.innerHTML=`<div class="all-good">✓ Aucune erreur — rien à revoir ici, bravo !</div>`;
+  }else{
+    let html=`<h4>À revoir (${current.wrong.length})</h4>`;
+    current.wrong.forEach(w=>{
+      html+=`<div class="rev-item">
+        <div class="rq">${w.fr?`<em style="color:var(--teal-deep)">${w.fr}</em><br>`:''}${w.q}</div>
+        <div class="ra">Ta réponse : <span class="yours en">${w.your}</span> &nbsp;·&nbsp; Correct : <span class="good en">${w.good}</span></div>
+      </div>`;
+    });
+    wrap.innerHTML=html;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartCurrent(){
+  if(current.isExam)startExam();
+  else startQuiz(current.id);
+}
+
+/* ===================== NAVIGATION ===================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $('#'+id).classList.add('active');
+}
+function goHome(){showScreen('home');renderHome();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* clavier : 1-4 pour répondre, Entrée pour suivant */
+document.addEventListener('keydown',e=>{
+  // Cartes (verbes irréguliers)
+  if($('#irregular').classList.contains('active') && $('#ivTrainMode').style.display!=='none'){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!fc.flipped)flipFC();return;}
+    if(fc.flipped && (e.key==='1'||e.key.toLowerCase()==='r')){gradeFC(false);return;}
+    if(fc.flipped && (e.key==='2'||e.key.toLowerCase()==='g')){gradeFC(true);return;}
+    return;
+  }
+  // Quiz
+  if(!$('#quiz').classList.contains('active'))return;
+  if(['1','2','3','4','5'].includes(e.key)){
+    const pos=parseInt(e.key)-1;const btns=document.querySelectorAll('.opt');
+    if(btns[pos]&&!current.answered)btns[pos].click();
+  }else if(e.key==='Enter'){
+    if(current.answered)nextQuestion();
+  }
+});
+
+/* ===================== INIT ===================== */
+renderHome();
+loadBest();
+</script>
+</body>
+</html>
